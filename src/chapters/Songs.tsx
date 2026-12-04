@@ -2,14 +2,16 @@ import { useRef, useState } from 'react'
 import { ChapterHeader } from '../components/ChapterHeader'
 import { CloseButton, Overlay } from '../components/Overlay'
 import { Reveal } from '../components/Reveal'
-import { chapters, songsIntro } from '../data/site'
+import { chapterById, songsIntro } from '../data/site'
 import { play } from '../lib/sfx'
 import { Heart } from '../components/Ornaments'
+import { Interlude } from '../components/Interlude'
+import type { ChapterProps } from './types'
 import { playlist, songs, specialSong, spotifyEmbedUrl, type Song } from '../data/songs'
 
-/** CAPÍTULO 04 — Ocho canciones + una canción aparte. */
-export function Songs() {
-  const meta = chapters[3]
+/** CAPÍTULO 03 — Ocho canciones + una canción aparte. */
+export function Songs({ onNext }: ChapterProps) {
+  const meta = chapterById('canciones')
   const [open, setOpenState] = useState<Song | null>(null)
   const setOpen = (s: Song | null) => {
     if (s) play('click')
@@ -59,6 +61,9 @@ export function Songs() {
           {songsIntro.playlistLabel}
         </a>
       </div>
+
+      {/* Interludio III: pausa antes de los regalos */}
+      <Interlude id="canciones" next={{ label: chapterById('regalos').title, onClick: onNext }} />
 
       <SongSheet song={open} onClose={() => setOpen(null)} />
     </section>

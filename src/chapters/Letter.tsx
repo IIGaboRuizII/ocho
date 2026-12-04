@@ -1,11 +1,11 @@
 import { Reveal } from '../components/Reveal'
 import { Flourish, Heart, Sprig } from '../components/Ornaments'
-import { chapters } from '../data/site'
+import { chapterById } from '../data/site'
 import { letter } from '../data/letter'
 
-/** CAPÍTULO 07 — Carta final: el papel se abre y el texto aparece despacio. */
+/** CAPÍTULO 06 — Carta final: el papel se abre y el texto aparece despacio. */
 export function Letter() {
-  const meta = chapters[6]
+  const meta = chapterById('carta')
   return (
     <section className="ch ch-letter" aria-label={meta.title}>
       <div className="letter-wrap">

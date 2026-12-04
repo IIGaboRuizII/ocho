@@ -25,6 +25,7 @@ Otros comandos:
 |---|---|
 | `src/data/site.ts` | Nombres de capítulos, portada, textos de introducción, **fecha de la cuenta regresiva**, footer |
 | `src/data/gallery.ts` | Lista de fotos de la galería (alt, fecha y nota opcionales) |
+| `src/data/interludes.ts` | Interludios fotográficos entre capítulos (qué fotos y qué composición). Las fotos usadas ahí no se repiten en la galería final |
 | `src/data/timeline.ts` | Etapas y recuerdos de "Nuestra historia" |
 | `src/data/songs.ts` | Las 8 canciones, la canción especial y la playlist |
 | `src/data/gifts.ts` | Los 8 regalos y sus significados |
@@ -36,6 +37,7 @@ Busca `TODO:` en esos archivos para ver todo lo provisional.
 ## Fotos
 
 - **Galería:** los originales están en `fotos-originales/` (01.jpg … 26.png; `ORDEN.txt` dice de qué archivo vino cada uno). Para cambiar el orden o añadir fotos, renombra o añade archivos ahí y ejecuta `npm run fotos`.
+- **Interludios:** cuatro pausas fotográficas dentro de los capítulos (inicio y final de Nuestra historia, final de Ocho canciones y final del Video). Cambia los números de foto en `src/data/interludes.ts`; la galería final (capítulo 07, antes de la cuenta regresiva) muestra automáticamente las fotos restantes.
 - **Regalos:** coloca `regalo-01.webp` … `regalo-08.webp` en `src/assets/gifts/`.
 - **Recuerdos:** coloca las fotos en `src/assets/timeline/` y escribe su ruta en `photo` dentro de `timeline.ts` (p. ej. `'timeline/2019-07-10.webp'`).
 

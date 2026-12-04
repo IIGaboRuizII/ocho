@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { chapters, videoIntro } from '../data/site'
+import { chapterById, videoIntro } from '../data/site'
 import { video, youtubeId } from '../data/media'
 import { asset } from '../lib/assets'
 import { Sprig } from '../components/Ornaments'
+import { Interlude } from '../components/Interlude'
+import type { ChapterProps } from './types'
 
-/** CAPÍTULO 06 — Video vertical narrado. Nunca inicia solo. */
-export function Video() {
-  const meta = chapters[5]
+/** CAPÍTULO 05 — Video vertical narrado. Nunca inicia solo. */
+export function Video({ onNext }: ChapterProps) {
+  const meta = chapterById('video')
   const [playing, setPlaying] = useState(false)
   const id = youtubeId(video.youtubeUrl)
   const poster = asset(video.posterImage)
@@ -66,6 +68,9 @@ export function Video() {
         {/* Espacio reservado para subtítulos */}
         <p className="video-subs">{video.subtitlesNote}</p>
       </div>
+
+      {/* Interludio IV: pausa antes de la carta */}
+      <Interlude id="video" className="interlude--dark" next={{ label: chapterById('carta').title, onClick: onNext }} />
     </section>
   )
 }

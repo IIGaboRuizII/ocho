@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
-import { chapters, countdown, footer } from '../data/site'
+import { chapterById, countdown, footer } from '../data/site'
 import { zonedDateTimeToUtcMs } from '../lib/time'
 import { Flourish } from '../components/Ornaments'
 
@@ -10,7 +10,7 @@ import { Flourish } from '../components/Ornaments'
  * sin revelar nada, hasta que se modifique el proyecto manualmente.
  */
 export function Countdown() {
-  const meta = chapters[7]
+  const meta = chapterById('cuenta-regresiva')
   const target = useMemo(() => zonedDateTimeToUtcMs(countdown.date, countdown.time, countdown.timeZone), [])
   const r = useCountdown(target)
 

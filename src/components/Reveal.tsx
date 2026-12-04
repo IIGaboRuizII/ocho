@@ -7,8 +7,8 @@ type Props = {
   className?: string
   /** retraso en ms para escalonar apariciones */
   delay?: number
-  /** tipo de aparición definido en CSS: fade | rise | photo | ink | drop */
-  effect?: 'fade' | 'rise' | 'photo' | 'ink' | 'drop'
+  /** tipo de aparición definido en CSS: fade | rise | photo | ink | drop | credit */
+  effect?: 'fade' | 'rise' | 'photo' | 'ink' | 'drop' | 'credit'
   style?: CSSProperties
 }
 

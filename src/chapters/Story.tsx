@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChapterHeader } from '../components/ChapterHeader'
 import { CloseButton, Overlay } from '../components/Overlay'
 import { Photo } from '../components/Photo'
+import { Interlude } from '../components/Interlude'
+import type { ChapterProps } from './types'
 import { Reveal } from '../components/Reveal'
-import { countdown, chapters, storyIntro } from '../data/site'
+import { countdown, chapterById, storyIntro } from '../data/site'
 import { songs, specialSong } from '../data/songs'
 import { timeline, type TimelineEvent, type TimelineStage } from '../data/timeline'
 import { todayInZone } from '../lib/time'
@@ -11,9 +13,9 @@ import { play } from '../lib/sfx'
 
 const isUpcoming = (e: TimelineEvent, today: string) => Boolean(e.happensOn && today < e.happensOn)
 
-/** CAPÍTULO 03 — Línea del tiempo por etapas. */
-export function Story() {
-  const meta = chapters[2]
+/** CAPÍTULO 02 — Línea del tiempo por etapas. */
+export function Story({ onNext }: ChapterProps) {
+  const meta = chapterById('historia')
   const [stageIndex, setStageIndex] = useState<number | null>(null)
   const [eventOpen, setEventOpen] = useState<TimelineEvent | null>(null)
   const scrollRef = useRef<HTMLElement>(null)
@@ -33,6 +35,8 @@ export function Story() {
       <div className="story-wrap">
         {stage === null ? (
           <div className="story-stages" key="stages">
+            {/* Interludio I: la pausa entre la portada y la historia */}
+            <Interlude id="prologo" className="interlude--prelude" />
             <ChapterHeader number={meta.number} title={storyIntro.title} kicker={storyIntro.kicker}>
               <p>{storyIntro.text}</p>
             </ChapterHeader>
@@ -58,6 +62,8 @@ export function Story() {
                 </Reveal>
               ))}
             </ol>
+            {/* Interludio II: pausa antes de las canciones */}
+            <Interlude id="historia" next={{ label: chapterById('canciones').title, onClick: onNext }} />
           </div>
         ) : (
           <StageView

@@ -6,13 +6,13 @@ import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { gifts } from '../data/gifts'
 import { asset } from '../lib/assets'
-import { chapters, giftsIntro } from '../data/site'
+import { chapterById, giftsIntro } from '../data/site'
 import { play } from '../lib/sfx'
 import { Sprig } from '../components/Ornaments'
 
-/** CAPÍTULO 05 — Ocho regalos, ocho razones. */
+/** CAPÍTULO 04 — Ocho regalos, ocho razones. */
 export function Gifts() {
-  const meta = chapters[4]
+  const meta = chapterById('regalos')
   const [open, setOpen] = useState<number | null>(null)
 
   return (

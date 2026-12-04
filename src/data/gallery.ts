@@ -1,5 +1,5 @@
 /**
- * CAPÍTULO 02 — GALERÍA
+ * CAPÍTULO 07 — GALERÍA (créditos finales)
  * ------------------------------------------------------------------
  * 26 fotografías reales. Cómo incorporarlas:
  *   1. Copia los originales en  fotos-originales/  (raíz del proyecto),

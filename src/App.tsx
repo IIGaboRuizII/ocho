@@ -17,12 +17,12 @@ import { play } from './lib/sfx'
 /** Componente visual y tono (claro/oscuro) de cada capítulo, en el mismo orden que `chapters`. */
 const registry: { Component: ComponentType<ChapterProps>; theme: 'light' | 'dark' }[] = [
   { Component: Cover, theme: 'light' },
-  { Component: Gallery, theme: 'light' },
   { Component: Story, theme: 'light' },
   { Component: Songs, theme: 'light' },
   { Component: Gifts, theme: 'light' },
   { Component: Video, theme: 'dark' },
   { Component: Letter, theme: 'light' },
+  { Component: Gallery, theme: 'dark' },
   { Component: Countdown, theme: 'dark' },
 ]
 

@@ -14,19 +14,25 @@ export const site = {
 }
 
 /**
- * Orden OBLIGATORIO de los capítulos. No cambies el orden ni agregues
- * capítulos principales nuevos. Los `id` se usan en la URL (#galeria).
+ * Orden de los capítulos. La galería va al final, antes de la cuenta
+ * regresiva. No agregues capítulos principales nuevos: los interludios
+ * fotográficos (interludes.ts) viven DENTRO de los capítulos. Los `id` se usan en la URL (#galeria).
  */
 export const chapters = [
   { id: 'portada', number: '01', title: 'Portada' },
-  { id: 'galeria', number: '02', title: 'Galería' },
-  { id: 'historia', number: '03', title: 'Nuestra historia' },
-  { id: 'canciones', number: '04', title: 'Ocho canciones' },
-  { id: 'regalos', number: '05', title: 'Ocho regalos, ocho razones' },
-  { id: 'video', number: '06', title: 'Video' },
-  { id: 'carta', number: '07', title: 'Carta final' },
+  { id: 'historia', number: '02', title: 'Nuestra historia' },
+  { id: 'canciones', number: '03', title: 'Ocho canciones' },
+  { id: 'regalos', number: '04', title: 'Ocho regalos, ocho razones' },
+  { id: 'video', number: '05', title: 'Video' },
+  { id: 'carta', number: '06', title: 'Carta final' },
+  { id: 'galeria', number: '07', title: 'Galería' },
   { id: 'cuenta-regresiva', number: '08', title: 'Cuenta regresiva' },
 ] as const
+
+export type ChapterId = (typeof chapters)[number]['id']
+
+/** Datos de un capítulo por su id (número y título siguen el orden de arriba). */
+export const chapterById = (id: ChapterId) => chapters.find((c) => c.id === id)!
 
 /* ------------------------------------------------------------------ */
 /* CAPÍTULO 01 — PORTADA                                               */
@@ -45,7 +51,7 @@ export const cover = {
 }
 
 /* ------------------------------------------------------------------ */
-/* CAPÍTULO 02 — GALERÍA (las fotos están en gallery.ts)                */
+/* CAPÍTULO 07 — GALERÍA (créditos finales; fotos en gallery.ts)         */
 /* ------------------------------------------------------------------ */
 export const galleryIntro = {
   title: 'Galería',
@@ -56,10 +62,22 @@ export const galleryIntro = {
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
   notes: ['tú y yo', 'para guardar', 'nosotros', 'otra vez tú', 'sin prisa', 'siempre aquí'],
   ending: 'y las que faltan por tomar',
+  // Botón que desplaza la galería sola, como los créditos de una película.
+  playLabel: 'Ver como créditos',
+  stopLabel: 'Detener',
+  // Rótulos de créditos intercalados entre las fotos (genéricos, no son recuerdos).
+  // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
+  credits: [
+    { role: 'Protagonistas', names: 'Paula y Gabo' },
+    { role: 'Una historia de', names: 'G & P' },
+    { role: 'Escenarios', names: 'Todos los lugares donde estuvimos juntos' },
+    { role: 'Banda sonora', names: 'Ocho canciones' },
+  ],
+  end: { struck: 'Fin', hand: 'continuará…' },
 }
 
 /* ------------------------------------------------------------------ */
-/* CAPÍTULO 03 — NUESTRA HISTORIA (los hechos están en timeline.ts)     */
+/* CAPÍTULO 02 — NUESTRA HISTORIA (los hechos están en timeline.ts)     */
 /* ------------------------------------------------------------------ */
 export const storyIntro = {
   title: 'Nuestra historia',
@@ -73,7 +91,7 @@ export const storyIntro = {
 }
 
 /* ------------------------------------------------------------------ */
-/* CAPÍTULO 04 — CANCIONES (las canciones están en songs.ts)            */
+/* CAPÍTULO 03 — CANCIONES (las canciones están en songs.ts)            */
 /* ------------------------------------------------------------------ */
 export const songsIntro = {
   title: 'Ocho canciones',
@@ -85,7 +103,7 @@ export const songsIntro = {
 }
 
 /* ------------------------------------------------------------------ */
-/* CAPÍTULO 05 — REGALOS (los regalos están en gifts.ts)                */
+/* CAPÍTULO 04 — REGALOS (los regalos están en gifts.ts)                */
 /* ------------------------------------------------------------------ */
 export const giftsIntro = {
   title: 'Ocho regalos, ocho razones',
@@ -95,7 +113,7 @@ export const giftsIntro = {
 }
 
 /* ------------------------------------------------------------------ */
-/* CAPÍTULO 06 — VIDEO (el enlace está en media.ts)                     */
+/* CAPÍTULO 05 — VIDEO (el enlace está en media.ts)                     */
 /* ------------------------------------------------------------------ */
 export const videoIntro = {
   kicker: 'Capítulo 06',
