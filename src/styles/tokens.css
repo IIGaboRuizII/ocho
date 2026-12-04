@@ -1,0 +1,44 @@
+/* Mint & Burgundy — Romantic Editorial */
+:root {
+  /* Paleta base */
+  --mint: #bfe8d7;
+  --burgundy: #672d42;
+  --ivory: #f8f5ee;
+  --gold: #c5a46d;
+  --forest: #315c4c;
+  --rose: #e8d5d4;
+
+  /* Derivados */
+  --mint-soft: #e3f4ec;
+  --mint-deep: #9fd6c0;
+  --burgundy-deep: #4a1f30;
+  --burgundy-ink: #3a1726;
+  --forest-deep: #1b3a2f;
+  --forest-night: #12271f;
+  --ivory-warm: #f1ebdf;
+  --gold-soft: #e2cfa8;
+  --ink: #2a2723;
+  --ink-soft: #5a554d;
+
+  /* Tipografía */
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 0.8, 0.3, 1);
+
+  /* Espacios */
+  --top-h: 64px;
+  --bottom-h: 88px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --radius: 14px;
+
+  --shadow-paper: 0 1px 1px rgba(60, 40, 30, 0.04), 0 8px 20px -6px rgba(60, 40, 30, 0.12), 0 30px 60px -20px rgba(60, 40, 30, 0.18);
+  --shadow-soft: 0 10px 30px -12px rgba(49, 92, 76, 0.28);
+
+  /* Textura de papel (ruido muy sutil) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
