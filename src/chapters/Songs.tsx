@@ -97,7 +97,30 @@ function SongSheet({ song, onClose }: { song: Song | null; onClose: () => void }
 
         <Heart filled className="song-detail__heart" />
         <p className="hand song-detail__dedication">{s.dedication}</p>
-        <p className="song-detail__meaning">{s.meaning}</p>
+        <div className="song-detail__text">
+          {s.meaning.map((p, i) => (
+            <p key={i} className="song-detail__meaning">
+              {p}
+            </p>
+          ))}
+          {s.postscript && <p className="song-detail__postscript">{s.postscript}</p>}
+          {s.quote && (
+            <blockquote className="song-detail__quote">
+              {s.quote.map((p, i) => (
+                <p key={i}>
+                  {i === 0 && '“'}
+                  {p}
+                  {i === s.quote!.length - 1 && '”'}
+                </p>
+              ))}
+            </blockquote>
+          )}
+          {s.afterword?.map((p, i) => (
+            <p key={i} className="song-detail__meaning">
+              {p}
+            </p>
+          ))}
+        </div>
 
         {/* Reproductor oficial de Spotify: no se reproduce solo; se carga solo al abrir. */}
         {embed && <SpotifyPlayer key={s.id} url={s.spotifyUrl} embed={embed} title={s.title} />}

@@ -94,11 +94,10 @@ export const storyIntro = {
 /* CAPÍTULO 03 — CANCIONES (las canciones están en songs.ts)            */
 /* ------------------------------------------------------------------ */
 export const songsIntro = {
-  title: 'Ocho canciones',
+  title: 'Ocho canciones, ocho sentimientos',
   kicker: 'Lo que suena cuando pienso en ti',
-  // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
-  text: 'Cada canción guarda algo. Toca una carátula para escucharla y leer su dedicatoria.',
-  specialKicker: 'Y una canción aparte',
+  text: 'Paula, hay muchas cosas que quisiera decirte y no siempre encuentro las palabras adecuadas. Por eso elegí estas canciones. Cada una guarda algo que siento por ti, algo que admiro de ti o algo que quisiera que nunca olvidaras.',
+  specialKicker: 'Una canción más',
   playlistLabel: 'Escuchar la playlist completa',
 }
 

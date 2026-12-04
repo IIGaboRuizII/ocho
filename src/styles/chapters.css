@@ -1173,10 +1173,37 @@ li:nth-child(even) .song__cover {
   line-height: 1.25;
   color: var(--burgundy);
 }
+.song-detail__text {
+  margin-top: 14px;
+}
 .song-detail__meaning {
   margin-top: 12px;
   font-size: 15px;
+  line-height: 1.7;
   color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.song-detail__text > .song-detail__meaning:first-child {
+  margin-top: 0;
+}
+.song-detail__postscript {
+  margin-top: 16px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--burgundy);
+}
+.song-detail__quote {
+  margin: 4px 0 22px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.song-detail__quote p + p {
+  margin-top: 12px;
 }
 .song-detail__player {
   margin-top: 20px;
@@ -1206,6 +1233,8 @@ li:nth-child(even) .song__cover {
 .song-detail--special .song-detail__num,
 .song-detail--special .song-detail__artist,
 .song-detail--special .song-detail__meaning,
+.song-detail--special .song-detail__postscript,
+.song-detail--special .song-detail__quote,
 .song-detail--special .song-detail__link {
   color: rgba(248, 245, 238, 0.82);
 }
