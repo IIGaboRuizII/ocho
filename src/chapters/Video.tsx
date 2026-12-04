@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { chapters, videoIntro } from '../data/site'
 import { video, youtubeId } from '../data/media'
 import { asset } from '../lib/assets'
+import { Sprig } from '../components/Ornaments'
 
 /** CAPÍTULO 06 — Video vertical narrado. Nunca inicia solo. */
 export function Video() {
@@ -58,6 +59,7 @@ export function Video() {
               </span>
               <span className="video-poster__label">{videoIntro.playLabel}</span>
               <span className="hand video-poster__hand">para ti</span>
+              <Sprig className="video-poster__sprig" />
             </button>
           )}
         </div>

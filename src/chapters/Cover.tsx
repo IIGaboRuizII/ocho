@@ -1,4 +1,6 @@
+import { Sprig } from '../components/Ornaments'
 import { cover } from '../data/site'
+import { play } from '../lib/sfx'
 import type { ChapterProps } from './types'
 
 /** CAPÍTULO 01 — Portada: una carta que se despliega. */
@@ -10,6 +12,8 @@ export function Cover({ onNext }: ChapterProps) {
           <span className="cover-letter__fold cover-letter__fold--top" aria-hidden="true" />
           <span className="cover-letter__fold cover-letter__fold--bottom" aria-hidden="true" />
           <span className="cover-letter__tape" aria-hidden="true" />
+          <Sprig className="cover-letter__sprig cover-letter__sprig--tl" />
+          <Sprig className="cover-letter__sprig cover-letter__sprig--br" />
           <span className="cover-letter__stamp" aria-hidden="true">
             <span>{cover.stamp}</span>
           </span>
@@ -29,7 +33,14 @@ export function Cover({ onNext }: ChapterProps) {
             </div>
             <p className="cover-intro">{cover.intro}</p>
             <p className="cover-question">{cover.question}</p>
-            <button type="button" className="btn btn--primary cover-cta" onClick={onNext}>
+            <button
+              type="button"
+              className="btn btn--primary cover-cta"
+              onClick={() => {
+                play('paper')
+                onNext()
+              }}
+            >
               {cover.cta}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />

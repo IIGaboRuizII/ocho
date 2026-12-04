@@ -7,6 +7,7 @@ import { countdown, chapters, storyIntro } from '../data/site'
 import { songs, specialSong } from '../data/songs'
 import { timeline, type TimelineEvent, type TimelineStage } from '../data/timeline'
 import { todayInZone } from '../lib/time'
+import { play } from '../lib/sfx'
 
 const isUpcoming = (e: TimelineEvent, today: string) => Boolean(e.happensOn && today < e.happensOn)
 
@@ -38,7 +39,10 @@ export function Story() {
             <ol className="stages">
               {timeline.map((s, i) => (
                 <Reveal as="li" key={s.id} delay={i * 90} effect="rise">
-                  <button type="button" className={`stage-card stage-card--${i % 3}`} onClick={() => setStageIndex(i)}>
+                  <button type="button" className={`stage-card stage-card--${i % 3}`} onClick={() => {
+                    play('click')
+                    setStageIndex(i)
+                  }}>
                     <span className="stage-card__index">{String(i + 1).padStart(2, '0')}</span>
                     <span className="stage-card__years">{s.years}</span>
                     <span className="stage-card__title">{s.title}</span>
@@ -63,7 +67,10 @@ export function Story() {
             today={today}
             onBack={() => setStageIndex(null)}
             onGo={setStageIndex}
-            onOpen={setEventOpen}
+            onOpen={(ev) => {
+              play('click')
+              setEventOpen(ev)
+            }}
           />
         )}
       </div>

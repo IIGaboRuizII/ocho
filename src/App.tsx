@@ -12,6 +12,7 @@ import type { ChapterProps } from './chapters/types'
 import { chapters } from './data/site'
 import { NavLockProvider, useNavLock } from './hooks/useNavLock'
 import { useSwipe } from './hooks/useSwipe'
+import { play } from './lib/sfx'
 
 /** Componente visual y tono (claro/oscuro) de cada capítulo, en el mismo orden que `chapters`. */
 const registry: { Component: ComponentType<ChapterProps>; theme: 'light' | 'dark' }[] = [
@@ -56,6 +57,7 @@ function Experience() {
     const from = indexRef.current
     if (target === from || target < 0 || target >= chapters.length) return
     const d = target > from ? 1 : -1
+    play(chapters[target].id === 'carta' ? 'letter' : 'page')
     setDir(d)
     setLeaving({ index: from, dir: d })
     setIndex(target)

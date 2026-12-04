@@ -51,7 +51,11 @@ export const galleryIntro = {
   title: 'Galería',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
   kicker: 'Momentos que quiero guardar',
-  text: 'Algunas imágenes no necesitan explicación. Toca cualquiera para verla de cerca.',
+  text: 'Algunas imágenes no necesitan explicación. Toca cualquiera para verla completa.',
+  // Notas manuscritas decorativas entre las fotos (genéricas, no son recuerdos)
+  // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
+  notes: ['tú y yo', 'para guardar', 'nosotros', 'otra vez tú', 'sin prisa', 'siempre aquí'],
+  ending: 'y las que faltan por tomar',
 }
 
 /* ------------------------------------------------------------------ */

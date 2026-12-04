@@ -1,4 +1,5 @@
 import { Reveal } from '../components/Reveal'
+import { Flourish, Heart, Sprig } from '../components/Ornaments'
 import { chapters } from '../data/site'
 import { letter } from '../data/letter'
 
@@ -20,6 +21,7 @@ export function Letter() {
             <h2 className="paper__greeting" tabIndex={-1} data-chapter-title>
               {letter.greeting}
             </h2>
+            <Flourish className="paper__flourish" />
             {letter.sections.map((section, s) => (
               <div className="paper__section" key={section.label}>
                 <Reveal as="p" className="paper__label" effect="fade" delay={300 + s * 80}>
@@ -34,7 +36,10 @@ export function Letter() {
             ))}
             <Reveal className="paper__sign" effect="ink" delay={300}>
               <p className="paper__closing">{letter.closing}</p>
-              <p className="hand paper__signature">{letter.signature}</p>
+              <p className="hand paper__signature">
+                {letter.signature} <Heart filled className="paper__heart" />
+              </p>
+              <Sprig className="paper__sprig" />
             </Reveal>
           </div>
         </article>

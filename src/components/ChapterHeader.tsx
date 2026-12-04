@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Flourish } from './Ornaments'
 
 type Props = {
   number: string
@@ -20,6 +21,7 @@ export function ChapterHeader({ number, title, kicker, children, align = 'left' 
       <h2 className="ch-title" tabIndex={-1} data-chapter-title>
         {title}
       </h2>
+      <Flourish />
       {kicker && <p className="hand ch-kicker">{kicker}</p>}
       {children && <div className="ch-lead">{children}</div>}
     </header>

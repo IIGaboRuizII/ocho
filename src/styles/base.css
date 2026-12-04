@@ -78,7 +78,7 @@ ul {
 }
 
 .theme-dark :focus-visible,
-.overlay.lightbox :focus-visible {
+.overlay.ov-lightbox :focus-visible {
   outline-color: var(--gold-soft);
 }
 

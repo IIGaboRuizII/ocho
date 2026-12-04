@@ -1,7 +1,8 @@
 /* Mint & Burgundy — Romantic Editorial */
 :root {
-  /* Paleta base */
-  --mint: #bfe8d7;
+  /* Paleta base (v2: verde esmeralda como color principal) */
+  --emerald: #00b37c;
+  --mint: #c6eedf; /* tinte claro del esmeralda para superficies */
   --burgundy: #672d42;
   --ivory: #f8f5ee;
   --gold: #c5a46d;
@@ -9,8 +10,14 @@
   --rose: #e8d5d4;
 
   /* Derivados */
-  --mint-soft: #e3f4ec;
-  --mint-deep: #9fd6c0;
+  --mint-soft: #e4f6ee;
+  --mint-deep: #8fdcbf;
+  --emerald-deep: #007a55; /* texto verde sobre marfil (contraste AA) */
+  --emerald-dark: #00573d;
+  --emerald-soft: #d2f1e5;
+  --emerald-mist: #ecf8f2;
+  --linen: #f2efe7;
+  --gold-deep: #a5834c;
   --burgundy-deep: #4a1f30;
   --burgundy-ink: #3a1726;
   --forest-deep: #1b3a2f;

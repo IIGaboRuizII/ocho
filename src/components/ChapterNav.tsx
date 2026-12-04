@@ -1,4 +1,5 @@
 import { chapters } from '../data/site'
+import { SoundToggle } from './SoundToggle'
 
 type Props = {
   index: number
@@ -39,6 +40,7 @@ export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
           <span className="progress__count">
             {current.number} / {String(chapters.length).padStart(2, '0')}
           </span>
+          <SoundToggle />
         </p>
       </header>
 

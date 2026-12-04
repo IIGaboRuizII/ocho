@@ -8,7 +8,7 @@
  * Solo cambia tamaño y formato; respeta la orientación de la cámara.
  * Uso:  npm run fotos
  */
-import { mkdir, readdir } from 'node:fs/promises'
+import { mkdir, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -22,6 +22,7 @@ await mkdir(outDir, { recursive: true })
 const files = (await readdir(srcDir)).filter((f) => exts.has(path.extname(f).toLowerCase())).sort()
 
 let index = 0
+const sizes = {}
 for (const file of files) {
   index += 1
   const match = path.parse(file).name.match(/\d+/)
@@ -29,6 +30,10 @@ for (const file of files) {
   const input = path.join(srcDir, file)
   await sharp(input).rotate().resize({ width: 1800, height: 1800, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(outDir, `foto-${n}.webp`))
   await sharp(input).rotate().resize({ width: 900, height: 900, fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toFile(path.join(outDir, `foto-${n}-thumb.webp`))
-  console.log(`✓ ${file} → foto-${n}.webp`)
+  const meta = await sharp(path.join(outDir, `foto-${n}.webp`)).metadata()
+  sizes[`gallery/foto-${n}.webp`] = [meta.width, meta.height]
+  console.log(`✓ ${file} → foto-${n}.webp (${meta.width}×${meta.height})`)
 }
+// Proporciones reales de cada foto: la galería las usa para no recortar ni deformar.
+await writeFile(path.join(root, 'src', 'data', 'photo-sizes.json'), JSON.stringify(sizes, null, 2) + '\n')
 console.log(`\n${files.length} fotos optimizadas en src/assets/gallery/`)

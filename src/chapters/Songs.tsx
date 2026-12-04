@@ -3,12 +3,18 @@ import { ChapterHeader } from '../components/ChapterHeader'
 import { CloseButton, Overlay } from '../components/Overlay'
 import { Reveal } from '../components/Reveal'
 import { chapters, songsIntro } from '../data/site'
+import { play } from '../lib/sfx'
+import { Heart } from '../components/Ornaments'
 import { playlist, songs, specialSong, spotifyEmbedUrl, type Song } from '../data/songs'
 
 /** CAPÍTULO 04 — Ocho canciones + una canción aparte. */
 export function Songs() {
   const meta = chapters[3]
-  const [open, setOpen] = useState<Song | null>(null)
+  const [open, setOpenState] = useState<Song | null>(null)
+  const setOpen = (s: Song | null) => {
+    if (s) play('click')
+    setOpenState(s)
+  }
 
   return (
     <section className="ch ch-songs" aria-label={meta.title}>
@@ -92,6 +98,7 @@ function SongSheet({ song, onClose }: { song: Song | null; onClose: () => void }
           </div>
         </div>
 
+        <Heart filled className="song-detail__heart" />
         <p className="hand song-detail__dedication">{s.dedication}</p>
         <p className="song-detail__meaning">{s.meaning}</p>
 

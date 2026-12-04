@@ -1,84 +1,135 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { ChapterHeader } from '../components/ChapterHeader'
+import { DoodleHeart, Heart, Sparkle, Sprig } from '../components/Ornaments'
 import { CloseButton, Overlay } from '../components/Overlay'
-import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { gallery, type GalleryPhoto } from '../data/gallery'
+import sizes from '../data/photo-sizes.json'
 import { chapters, galleryIntro } from '../data/site'
+import { asset, thumb } from '../lib/assets'
+import { play } from '../lib/sfx'
 
 /**
- * Composición editorial: la galería se arma con bloques que se repiten
- * (protagonista, trío, instantáneas, panorámica, collage) en lugar de una
- * cuadrícula plana. Funciona con cualquier número de fotos.
+ * GALERÍA — Álbum scrapbook.
+ * Las fotos se muestran SIEMPRE completas: el marco toma la proporción real
+ * de cada imagen (photo-sizes.json, generado por `npm run fotos`), así que
+ * nunca hay recortes ni deformaciones.
  */
-const PATTERN = [
-  { kind: 'hero', size: 1 },
-  { kind: 'trio', size: 3 },
-  { kind: 'polaroids', size: 2 },
-  { kind: 'wide', size: 1 },
-  { kind: 'collage', size: 4 },
-] as const
 
-type Block = { kind: (typeof PATTERN)[number]['kind']; photos: { photo: GalleryPhoto; index: number }[] }
+const sizeMap = sizes as Record<string, number[]>
+const ratioOf = (p: GalleryPhoto) => {
+  const s = sizeMap[p.file]
+  return s ? s[0] / s[1] : 3 / 4
+}
+const pad = (n: number) => String(n).padStart(2, '0')
 
-function buildBlocks(photos: GalleryPhoto[]): Block[] {
-  const blocks: Block[] = []
+type Frame = 'polaroid' | 'print' | 'taped' | 'corners'
+const FRAMES: Frame[] = ['polaroid', 'print', 'polaroid', 'taped', 'corners', 'polaroid', 'print']
+const ROTS = [-2.4, 3.2, -3.8, 1.6, -1.1, 2.7, -2.9, 0.9, 3.6, -1.8]
+const TAPES = ['tape-top', 'tape-corners', '', 'tape-top tape-alt', 'tape-side', '', 'tape-top']
+/** Fotos por página del álbum */
+const PAGE_SIZES = [3, 4, 3, 4, 3, 4, 3, 2]
+
+function buildPages(photos: GalleryPhoto[]) {
+  const pages: { photo: GalleryPhoto; index: number }[][] = []
   let i = 0
   let p = 0
   while (i < photos.length) {
-    const { kind, size } = PATTERN[p % PATTERN.length]
-    const slice = photos.slice(i, i + size).map((photo, k) => ({ photo, index: i + k }))
-    blocks.push({ kind: slice.length < size && kind !== 'hero' ? 'trio' : kind, photos: slice })
-    i += size
+    const n = PAGE_SIZES[p % PAGE_SIZES.length]
+    pages.push(photos.slice(i, i + n).map((photo, k) => ({ photo, index: i + k })))
+    i += n
     p += 1
   }
-  return blocks
+  return pages
 }
 
-const blocks = buildBlocks(gallery)
-const pad = (n: number) => String(n).padStart(2, '0')
+const pages = buildPages(gallery)
+
+/**
+ * Ancho de cada foto según su proporción y su posición en la página.
+ * Las horizontales ocupan más ancho; las verticales, menos (pero son altas).
+ */
+function widthFor(ratio: number, slot: number, desktop: boolean) {
+  const landscape = ratio > 1.15
+  const square = !landscape && ratio > 0.85
+  if (desktop) {
+    const base = landscape ? [52, 44, 48, 40] : square ? [36, 32, 34, 30] : [30, 26, 32, 27]
+    return base[slot % base.length]
+  }
+  const base = landscape ? [94, 86, 90, 84] : square ? [74, 62, 70, 58] : [64, 44, 48, 52]
+  return base[slot % base.length]
+}
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null)
   const meta = chapters[1]
+  const desktop = useIsDesktop()
 
-  const show = (i: number) => setOpen(i)
+  const show = (i: number) => {
+    play('polaroid')
+    setOpen(i)
+  }
   const close = useCallback(() => setOpen(null), [])
-  const step = useCallback(
-    (d: number) => setOpen((cur) => (cur === null ? cur : (cur + d + gallery.length) % gallery.length)),
-    [],
-  )
+  const step = useCallback((d: number) => setOpen((cur) => (cur === null ? cur : (cur + d + gallery.length) % gallery.length)), [])
 
   return (
     <section className="ch ch-gallery" aria-label={meta.title}>
-      <div className="gallery-wrap">
-        <ChapterHeader number={meta.number} title={galleryIntro.title} kicker={galleryIntro.kicker}>
+      <div className="album">
+        <ChapterHeader number={meta.number} title={galleryIntro.title} kicker={galleryIntro.kicker} align="center">
           <p>{galleryIntro.text}</p>
         </ChapterHeader>
 
-        {blocks.map((block, b) => (
-          <div key={b} className={`g-block g-block--${block.kind}`}>
-            {block.photos.map(({ photo, index }, k) => (
-              <Reveal key={photo.id} effect="photo" delay={k * 120} className={`g-item g-item--${k}`}>
-                <button
-                  type="button"
-                  className={`g-photo ${block.kind === 'polaroids' ? 'g-photo--polaroid' : ''}`}
-                  onClick={() => show(index)}
-                  aria-label={`Ampliar fotografía ${pad(index + 1)} de ${gallery.length}`}
-                >
-                  <span className="g-photo__frame">
-                    <Photo file={photo.file} alt={photo.alt} small focus={photo.focus} label={`Foto ${pad(index + 1)}`} />
-                  </span>
-                  {block.kind === 'polaroids' && (
-                    <span className="hand g-photo__caption">{photo.date ?? photo.note ?? pad(index + 1)}</span>
-                  )}
-                </button>
+        {pages.map((page, p) => (
+          <div key={p} className={`album-page album-page--${p % 3}`}>
+            <span className="album-page__num hand" aria-hidden="true">
+              {pad(p + 1)}
+            </span>
+            {p % 2 === 0 ? <Sprig className="album-page__sprig" /> : <Sparkle className="album-page__spark" />}
+
+            <div className="album-page__items">
+              {page.map(({ photo, index }, slot) => {
+                const ratio = ratioOf(photo)
+                const frame = FRAMES[index % FRAMES.length]
+                const rot = ROTS[index % ROTS.length]
+                const tape = frame === 'polaroid' && index % 3 === 2 ? '' : TAPES[index % TAPES.length]
+                const style = {
+                  '--w': `${widthFor(ratio, slot + p, desktop)}%`,
+                  '--rot': `${rot}deg`,
+                  '--ratio': ratio,
+                  '--dy': `${desktop ? [0, 48, -16, 28][slot % 4] : [0, 18, -8, 12][slot % 4]}px`,
+                } as CSSProperties
+                return (
+                  <Reveal key={photo.id} effect="drop" delay={slot * 140} className={`snap snap--${frame} ${tape}`} style={style}>
+                    <button type="button" className="snap__btn" onClick={() => show(index)} aria-label={`Ver fotografía ${pad(index + 1)} completa`}>
+                      <span className="snap__img" style={{ aspectRatio: String(ratio) }}>
+                        <SnapImage photo={photo} />
+                      </span>
+                      {frame === 'polaroid' && <span className="snap__caption hand">{photo.date ?? photo.note ?? `n.º ${pad(index + 1)}`}</span>}
+                      {frame === 'corners' && (
+                        <>
+                          <i className="corner corner--tl" />
+                          <i className="corner corner--tr" />
+                          <i className="corner corner--bl" />
+                          <i className="corner corner--br" />
+                        </>
+                      )}
+                    </button>
+                  </Reveal>
+                )
+              })}
+
+              {/* Nota manuscrita decorativa entre fotos */}
+              <Reveal effect="ink" className={`album-note album-note--${p % 4}`} delay={300}>
+                {p % 3 === 1 ? <DoodleHeart /> : <Heart filled className="album-note__heart" />}
+                <span className="hand">{galleryIntro.notes[p % galleryIntro.notes.length]}</span>
               </Reveal>
-            ))}
+            </div>
           </div>
         ))}
 
-        <p className="hand gallery-end">{gallery.length} fotografías</p>
+        <p className="album-end hand">
+          <Heart filled /> {galleryIntro.ending}
+        </p>
       </div>
 
       <Lightbox index={open} onClose={close} onStep={step} />
@@ -86,28 +137,77 @@ export function Gallery() {
   )
 }
 
+function SnapImage({ photo }: { photo: GalleryPhoto }) {
+  const src = thumb(photo.file)
+  if (!src) {
+    return (
+      <span className="snap__ph">
+        <span>Fotografía pendiente</span>
+      </span>
+    )
+  }
+  return <img src={src} alt={photo.alt} loading="lazy" decoding="async" />
+}
+
+function useIsDesktop() {
+  const query = '(min-width: 900px)'
+  const [desktop, setDesktop] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setDesktop(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return desktop
+}
+
+/* ------------------------------------------------------------------ */
+/* Vista ampliada: foto completa, con zoom opcional                     */
+/* ------------------------------------------------------------------ */
 function Lightbox({ index, onClose, onStep }: { index: number | null; onClose: () => void; onStep: (d: number) => void }) {
   const last = useRef(0)
   if (index !== null) last.current = index
   const photo = gallery[last.current]
+  const src = asset(photo.file)
+  const ratio = ratioOf(photo)
+  const [zoom, setZoom] = useState(false)
+  const scroller = useRef<HTMLDivElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => setZoom(false), [index])
+
+  const toggleZoom = (e?: MouseEvent) => {
+    const el = scroller.current
+    const next = !zoom
+    setZoom(next)
+    if (next && el && e) {
+      const rect = el.getBoundingClientRect()
+      const fx = (e.clientX - rect.left) / rect.width
+      const fy = (e.clientY - rect.top) / rect.height
+      requestAnimationFrame(() => {
+        el.scrollLeft = fx * el.scrollWidth - rect.width / 2
+        el.scrollTop = fy * el.scrollHeight - rect.height / 2
+      })
+    }
+  }
 
   return (
     <Overlay
       open={index !== null}
       onClose={onClose}
       label={`Fotografía ${pad(last.current + 1)} de ${gallery.length}`}
-      variant="lightbox"
+      variant="ov-lightbox"
       onKeyDown={(e) => {
+        if (zoom) return
         if (e.key === 'ArrowRight') onStep(1)
         if (e.key === 'ArrowLeft') onStep(-1)
       }}
     >
       <div
-        className="lightbox"
+        className={`lightbox ${zoom ? 'is-zoomed' : ''}`}
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
         onTouchEnd={(e) => {
-          if (!touch.current) return
+          if (!touch.current || zoom) return
           const dx = e.changedTouches[0].clientX - touch.current.x
           const dy = e.changedTouches[0].clientY - touch.current.y
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) onStep(dx < 0 ? 1 : -1)
@@ -115,26 +215,54 @@ function Lightbox({ index, onClose, onStep }: { index: number | null; onClose: (
         }}
       >
         <CloseButton onClick={onClose} label="Cerrar fotografía" />
-        <figure className="lightbox__figure" key={photo.id}>
-          <Photo file={photo.file} alt={photo.alt} fit="contain" label={`Foto ${pad(last.current + 1)}`} className="lightbox__img" />
-          <figcaption className="lightbox__caption">
-            <span className="lightbox__count">
-              {pad(last.current + 1)} / {gallery.length}
-            </span>
-            {photo.date && <span className="lightbox__date">{photo.date}</span>}
-            {photo.note && <span className="hand lightbox__note">{photo.note}</span>}
-          </figcaption>
-        </figure>
-        <button type="button" className="icon-btn lightbox__nav lightbox__nav--prev" onClick={() => onStep(-1)} aria-label="Fotografía anterior">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <button type="button" className="icon-btn lightbox__nav lightbox__nav--next" onClick={() => onStep(1)} aria-label="Fotografía siguiente">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+
+        <div className="lightbox__stage" ref={scroller}>
+          <figure className="lightbox__print" key={photo.id} style={{ '--ratio': ratio } as CSSProperties}>
+            {src ? (
+              <img
+                src={src}
+                alt={photo.alt}
+                className="lightbox__img"
+                onClick={toggleZoom}
+                style={{ aspectRatio: String(ratio) }}
+              />
+            ) : (
+              <div className="snap__ph lightbox__ph">
+                <span>Fotografía pendiente</span>
+              </div>
+            )}
+            <figcaption className="lightbox__caption">
+              <span className="hand lightbox__num">n.º {pad(last.current + 1)}</span>
+              {photo.date && <span className="lightbox__date">{photo.date}</span>}
+              {photo.note && <span className="hand lightbox__note">{photo.note}</span>}
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="lightbox__bar">
+          <button type="button" className="icon-btn lightbox__nav" onClick={() => onStep(-1)} aria-label="Fotografía anterior" disabled={zoom}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <span className="lightbox__count">
+            {pad(last.current + 1)} / {gallery.length}
+          </span>
+          {src && (
+            <button type="button" className="icon-btn lightbox__nav" onClick={() => toggleZoom()} aria-label={zoom ? 'Reducir' : 'Ampliar'} aria-pressed={zoom}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6" />
+                <path d="M20 20l-4.5-4.5M8.5 11h5" />
+                {!zoom && <path d="M11 8.5v5" />}
+              </svg>
+            </button>
+          )}
+          <button type="button" className="icon-btn lightbox__nav" onClick={() => onStep(1)} aria-label="Fotografía siguiente" disabled={zoom}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
     </Overlay>
   )

@@ -136,7 +136,7 @@
   transform: scaleX(1);
 }
 .progress__seg.is-current span::after {
-  background: var(--gold);
+  background: var(--emerald);
 }
 .progress--dark .progress__seg span {
   background: rgba(248, 245, 238, 0.18);
@@ -145,7 +145,7 @@
   background: var(--ivory);
 }
 .progress--dark .progress__seg.is-current span::after {
-  background: var(--gold);
+  background: var(--emerald);
 }
 
 .progress__label {
@@ -248,9 +248,14 @@
   pointer-events: none;
 }
 .chapter-nav__btn--next {
-  background: var(--burgundy);
-  color: var(--ivory);
-  border-color: var(--burgundy);
+  background: var(--emerald);
+  color: var(--forest-night);
+  border-color: var(--emerald);
+  box-shadow: 0 10px 22px -10px rgba(0, 120, 84, 0.65);
+}
+.chapter-nav__btn--next:hover:not(:disabled) {
+  border-color: var(--emerald-deep);
+  background: #00c287;
 }
 .chapter-nav__hint {
   display: none;
@@ -268,9 +273,9 @@
   border-color: rgba(248, 245, 238, 0.24);
 }
 .chapter-nav--dark .chapter-nav__btn--next {
-  background: var(--gold);
+  background: var(--emerald);
   color: var(--forest-night);
-  border-color: var(--gold);
+  border-color: var(--emerald);
 }
 
 @media (min-width: 900px) {
@@ -315,7 +320,7 @@
 .eyebrow__rule {
   width: 28px;
   height: 1px;
-  background: var(--gold);
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
 }
 
 .ch-header {
@@ -338,8 +343,8 @@
 }
 .ch-kicker {
   margin-top: 10px;
-  font-size: clamp(22px, 5vw, 30px);
-  color: var(--forest);
+  font-size: clamp(24px, 5.4vw, 32px);
+  color: var(--emerald-deep);
   transform: rotate(-1.5deg);
   transform-origin: left;
   animation: fade-up 0.9s var(--ease-out) both 0.4s;
@@ -688,10 +693,98 @@
 }
 
 /* Lightbox */
-.overlay.lightbox {
+.overlay.ov-lightbox {
   background: rgba(14, 26, 21, 0.94);
   padding: 0;
 }
-.overlay.lightbox .overlay__dialog {
+.overlay.ov-lightbox .overlay__dialog {
   height: 100%;
+}
+
+/* ================================================================
+   ORNAMENTOS ROMÁNTICOS
+   ================================================================ */
+.orn {
+  display: inline-block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.orn-heart {
+  width: 1em;
+  height: 1em;
+}
+.orn-sparkle {
+  fill: currentColor;
+  stroke: none;
+}
+.orn-sprig circle {
+  fill: currentColor;
+  stroke: none;
+}
+.flourish {
+  color: var(--gold);
+  margin-top: 14px;
+  animation: fade-up 1s var(--ease-out) both 0.5s;
+}
+.flourish svg {
+  width: min(220px, 60%);
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.flourish circle {
+  fill: currentColor;
+  stroke: none;
+}
+.flourish__heart {
+  fill: var(--burgundy);
+  stroke: none;
+}
+.ch-header--center .flourish svg {
+  margin: 0 auto;
+}
+.ch-header--center .ch-kicker {
+  transform-origin: center;
+}
+.ch-header--center .ch-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Botón de sonido */
+.sound-toggle {
+  pointer-events: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -8px -8px -8px 2px;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.8;
+  transition: opacity 0.3s, background 0.3s;
+}
+.sound-toggle:hover {
+  opacity: 1;
+  background: rgba(0, 179, 124, 0.12);
+}
+.sound-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound-toggle[aria-pressed='true'] {
+  color: var(--emerald-deep);
+}
+.progress--dark .sound-toggle[aria-pressed='true'] {
+  color: var(--emerald);
 }

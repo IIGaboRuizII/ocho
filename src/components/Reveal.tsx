@@ -7,18 +7,19 @@ type Props = {
   className?: string
   /** retraso en ms para escalonar apariciones */
   delay?: number
-  /** tipo de aparición definido en CSS: fade | rise | photo | ink */
-  effect?: 'fade' | 'rise' | 'photo' | 'ink'
+  /** tipo de aparición definido en CSS: fade | rise | photo | ink | drop */
+  effect?: 'fade' | 'rise' | 'photo' | 'ink' | 'drop'
+  style?: CSSProperties
 }
 
 /** Aparece al entrar en pantalla. Respeta prefers-reduced-motion vía CSS. */
-export function Reveal({ children, as: Tag = 'div', className = '', delay = 0, effect = 'rise' }: Props) {
+export function Reveal({ children, as: Tag = 'div', className = '', delay = 0, effect = 'rise', style }: Props) {
   const [ref, inView] = useInView<HTMLElement>()
   return (
     <Tag
       ref={ref}
       className={`reveal reveal--${effect} ${inView ? 'is-in' : ''} ${className}`}
-      style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
+      style={{ ...style, '--reveal-delay': `${delay}ms` } as CSSProperties}
     >
       {children}
     </Tag>

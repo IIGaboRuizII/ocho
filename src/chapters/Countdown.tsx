@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { chapters, countdown, footer } from '../data/site'
 import { zonedDateTimeToUtcMs } from '../lib/time'
+import { Flourish } from '../components/Ornaments'
 
 /**
  * CAPÍTULO 08 — Cuenta regresiva (epílogo).
@@ -43,11 +44,7 @@ export function Countdown() {
           ))}
         </div>
 
-        <div className="countdown-mark" aria-hidden="true">
-          <span />
-          ✦
-          <span />
-        </div>
+        <Flourish className="countdown-flourish" />
       </div>
 
       <footer className="site-footer">
