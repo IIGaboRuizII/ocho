@@ -6,9 +6,10 @@
  *                                  src/assets/gallery/foto-01-thumb.webp (900 px)
  *
  * Solo cambia tamaño y formato; respeta la orientación de la cámara.
- * Uso:  npm run fotos
+ * Uso:  npm run fotos            (todas)
+ *       npm run fotos -- 04      (solo las indicadas; las demás no se tocan)
  */
-import { mkdir, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -19,10 +20,20 @@ const outDir = path.join(root, 'src', 'assets', 'gallery')
 const exts = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff'])
 
 await mkdir(outDir, { recursive: true })
-const files = (await readdir(srcDir)).filter((f) => exts.has(path.extname(f).toLowerCase())).sort()
+const only = process.argv.slice(2).map((a) => String(Number(a)).padStart(2, '0'))
+const numOf = (f) => {
+  const m = path.parse(f).name.match(/\d+/)
+  return m ? String(Number(m[0])).padStart(2, '0') : null
+}
+const files = (await readdir(srcDir))
+  .filter((f) => exts.has(path.extname(f).toLowerCase()))
+  .filter((f) => !only.length || only.includes(numOf(f)))
+  .sort()
 
 let index = 0
-const sizes = {}
+const sizesPath = path.join(root, 'src', 'data', 'photo-sizes.json')
+// Al procesar solo algunas fotos se conservan las medidas de las demás.
+const sizes = only.length ? JSON.parse(await readFile(sizesPath, 'utf8')) : {}
 for (const file of files) {
   index += 1
   const match = path.parse(file).name.match(/\d+/)

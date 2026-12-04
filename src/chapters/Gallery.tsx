@@ -65,7 +65,7 @@ export function Gallery({ onNext }: ChapterProps) {
       <div className="credits-grain" aria-hidden="true" />
       <div className="credits">
         <header className="credits__head">
-          <p className="eyebrow eyebrow--light eyebrow--center">
+          <p className="eyebrow eyebrow--center">
             <span className="eyebrow__num">{meta.number}</span>
             <span className="eyebrow__rule" aria-hidden="true" />
             {meta.title}

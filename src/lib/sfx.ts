@@ -1,3 +1,5 @@
+import { priorityAudioActive } from './audioFocus'
+
 /**
  * EFECTOS DE SONIDO SUTILES (Web Audio API, sin archivos ni servicios externos)
  * ------------------------------------------------------------------
@@ -6,9 +8,11 @@
  * - Volumen bajo, un solo sonido a la vez.
  * - El usuario puede silenciarlos; la preferencia se recuerda.
  * - Si el sistema pide movimiento reducido, empiezan silenciados.
+ * - Nunca suenan mientras se escucha una canción o el video.
+ * - La carta de portada NO tiene sonido de apertura.
  */
 
-export type Sfx = 'paper' | 'page' | 'polaroid' | 'click' | 'unfold' | 'letter'
+export type Sfx = 'page' | 'polaroid' | 'click' | 'unfold' | 'letter'
 
 const STORAGE_KEY = 'paula-sfx-muted'
 const MASTER_VOLUME = 0.22
@@ -88,7 +92,7 @@ function makeNoise(c: AudioContext) {
 }
 
 export function play(name: Sfx) {
-  if (muted || !unlocked || !ctx || !master) return
+  if (muted || !unlocked || !ctx || !master || priorityAudioActive()) return
   const now = performance.now()
   if (now - lastPlay < MIN_GAP_MS || now < busyUntil) return
   lastPlay = now
@@ -141,12 +145,6 @@ function tone(c: AudioContext, out: AudioNode, t: number, o: { freq: number; to?
 }
 
 const voices: Record<Sfx, Voice> = {
-  // Carta de portada que se abre
-  paper: (c, out, t) => {
-    rustle(c, out, t, { dur: 0.32, from: 2600, to: 1300, gain: 0.55 })
-    rustle(c, out, t + 0.16, { dur: 0.38, from: 1800, to: 900, gain: 0.4 })
-    return 0.55
-  },
   // Cambio de capítulo: hoja que pasa
   page: (c, out, t) => {
     rustle(c, out, t, { dur: 0.34, from: 700, to: 3200, q: 0.7, gain: 0.45, attack: 0.08 })

@@ -99,7 +99,7 @@
   transition: background 0.6s;
 }
 .progress--dark {
-  background: linear-gradient(to bottom, rgba(14, 30, 24, 0.96) 0%, rgba(14, 30, 24, 0.9) 72%, rgba(14, 30, 24, 0));
+  background: linear-gradient(to bottom, rgba(0, 33, 13, 0.96) 0%, rgba(0, 33, 13, 0.9) 72%, rgba(0, 33, 13, 0));
   color: var(--ivory);
 }
 
@@ -206,7 +206,7 @@
   z-index: -1;
 }
 .chapter-nav--dark::before {
-  background: linear-gradient(to top, rgba(18, 39, 31, 0.8), transparent);
+  background: linear-gradient(to top, rgba(0, 56, 23, 0.8), transparent);
 }
 
 .chapter-nav__btn {
@@ -249,13 +249,15 @@
 }
 .chapter-nav__btn--next {
   background: var(--emerald);
-  color: var(--forest-night);
+  color: var(--forest-deep);
   border-color: var(--emerald);
-  box-shadow: 0 10px 22px -10px rgba(0, 120, 84, 0.65);
+  font-weight: 600;
+  box-shadow: 0 10px 22px -12px rgba(2, 104, 66, 0.55);
 }
 .chapter-nav__btn--next:hover:not(:disabled) {
-  border-color: var(--emerald-deep);
-  background: #00c287;
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--ivory);
 }
 .chapter-nav__hint {
   display: none;
@@ -616,7 +618,7 @@
   display: grid;
   place-items: center;
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-  background: rgba(27, 58, 47, 0.42);
+  background: rgba(42, 30, 28, 0.38);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   animation: ov-in 0.35s var(--ease-out) both;
@@ -694,7 +696,7 @@
 
 /* Lightbox */
 .overlay.ov-lightbox {
-  background: rgba(14, 26, 21, 0.94);
+  background: rgba(0, 33, 13, 0.94);
   padding: 0;
 }
 .overlay.ov-lightbox .overlay__dialog {
@@ -771,7 +773,7 @@
 }
 .sound-toggle:hover {
   opacity: 1;
-  background: rgba(0, 179, 124, 0.12);
+  background: rgba(0, 157, 113, 0.12);
 }
 .sound-toggle svg {
   width: 18px;
@@ -787,4 +789,89 @@
 }
 .progress--dark .sound-toggle[aria-pressed='true'] {
   color: var(--emerald);
+}
+
+/* ================================================================
+   INDICADOR: capítulo o interludio (1.1, 2.1…)
+   ================================================================ */
+.progress__label {
+  align-items: center;
+}
+.progress__now {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.progress__label.is-interlude .progress__num {
+  font-style: italic;
+  color: var(--emerald);
+}
+.progress__label.is-interlude .progress__title {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* En un interludio el segmento del capítulo se mantiene, con un brillo suave */
+.progress__seg.is-interlude span::after {
+  background: linear-gradient(90deg, var(--emerald), var(--mint), var(--emerald));
+  background-size: 200% 100%;
+  animation: seg-shimmer 3.2s linear infinite;
+}
+@keyframes seg-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Controles de audio: música ambiental y efectos, separados */
+.sound-toggle__tag {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sound-toggle {
+    width: auto;
+    padding: 0 10px 0 8px;
+    gap: 6px;
+    grid-auto-flow: column;
+    border-radius: 999px;
+  }
+  .sound-toggle__tag {
+    display: inline;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}
+.sound-toggle + .sound-toggle {
+  margin-left: 4px;
+}
+
+/* Entrada de un interludio: fundido con un leve acercamiento (no desliza) */
+.chapter-layer.is-current.is-interlude {
+  animation: interlude-in 1s var(--ease-out) both;
+}
+.chapter-layer.is-leaving.is-interlude {
+  animation: interlude-out 0.6s var(--ease-in-out) both;
+}
+@keyframes interlude-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes interlude-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
 }

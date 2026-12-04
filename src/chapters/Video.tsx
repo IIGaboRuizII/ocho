@@ -1,13 +1,54 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { setPriorityAudio } from '../lib/audioFocus'
+import { loadYouTubeApi } from '../lib/players'
 import { chapterById, videoIntro } from '../data/site'
 import { video, youtubeId } from '../data/media'
 import { asset } from '../lib/assets'
 import { Sprig } from '../components/Ornaments'
-import { Interlude } from '../components/Interlude'
-import type { ChapterProps } from './types'
 
 /** CAPÍTULO 05 — Video vertical narrado. Nunca inicia solo. */
-export function Video({ onNext }: ChapterProps) {
+/**
+ * Video de YouTube. Mientras se reproduce, la música ambiental se apaga;
+ * vuelve al pausarlo o al terminar (si no se silenció a mano).
+ */
+function YouTubeFrame({ id }: { id: string }) {
+  const ref = useRef<HTMLIFrameElement>(null)
+  useEffect(() => {
+    // Se pidió reproducir: la ambientación se retira de inmediato.
+    setPriorityAudio('video', true)
+    let player: { destroy: () => void } | null = null
+    let done = false
+    loadYouTubeApi()
+      .then((YT) => {
+        if (done || !ref.current) return
+        player = new YT.Player(ref.current, {
+          // 1 = reproduciendo, 3 = cargando; el resto (pausa, fin, sin empezar) libera el audio
+          events: { onStateChange: (e) => setPriorityAudio('video', e.data === 1 || e.data === 3) },
+        })
+      })
+      .catch(() => {
+        /* sin API: la ambientación sigue apagada mientras el video esté abierto */
+      })
+    return () => {
+      done = true
+      player?.destroy()
+      setPriorityAudio('video', false)
+    }
+  }, [id])
+  const origin = encodeURIComponent(window.location.origin)
+  return (
+    <iframe
+      ref={ref}
+      className="video-el"
+      title="Video para Paula"
+      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_lang_pref=es&enablejsapi=1&origin=${origin}`}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+    />
+  )
+}
+
+export function Video() {
   const meta = chapterById('video')
   const [playing, setPlaying] = useState(false)
   const id = youtubeId(video.youtubeUrl)
@@ -36,17 +77,24 @@ export function Video({ onNext }: ChapterProps) {
         <div className="video-frame" style={{ aspectRatio: video.aspect }} data-swipe-ignore>
           {playing ? (
             useLocal ? (
-              <video className="video-el" src={video.localFile} controls playsInline autoPlay preload="metadata">
+              <video
+                className="video-el"
+                src={video.localFile}
+                controls
+                playsInline
+                autoPlay
+                preload="metadata"
+                onPlay={() => setPriorityAudio('video', true)}
+                onPause={() => setPriorityAudio('video', false)}
+                onEnded={() => setPriorityAudio('video', false)}
+                ref={(el) => {
+                  if (!el) setPriorityAudio('video', false)
+                }}
+              >
                 {video.subtitles && <track kind="subtitles" src={video.subtitles} srcLang="es" label="Español" default />}
               </video>
             ) : id ? (
-              <iframe
-                className="video-el"
-                title="Video para Paula"
-                src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_lang_pref=es`}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
+              <YouTubeFrame id={id} />
             ) : (
               <p className="video-error">No se encontró el video. Revisa el enlace en src/data/media.ts.</p>
             )
@@ -68,9 +116,6 @@ export function Video({ onNext }: ChapterProps) {
         {/* Espacio reservado para subtítulos */}
         <p className="video-subs">{video.subtitlesNote}</p>
       </div>
-
-      {/* Interludio IV: pausa antes de la carta */}
-      <Interlude id="video" className="interlude--dark" next={{ label: chapterById('carta').title, onClick: onNext }} />
     </section>
   )
 }

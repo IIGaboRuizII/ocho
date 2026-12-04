@@ -1,27 +1,31 @@
-/* Mint & Burgundy — Romantic Editorial */
+/* Crema elegante y verdes naturales — Romantic Editorial */
 :root {
-  /* Paleta base (v2: verde esmeralda como color principal) */
-  --emerald: #00b37c;
-  --mint: #c6eedf; /* tinte claro del esmeralda para superficies */
-  --burgundy: #672d42;
-  --ivory: #f8f5ee;
-  --gold: #c5a46d;
-  --forest: #315c4c;
-  --rose: #e8d5d4;
+  /* Paleta v3: crema dominante y verdes naturales */
+  --forest-deep: #003817; /* verde bosque profundo: títulos, fondos puntuales */
+  --forest: #026842; /* verde oscuro: navegación, contraste, texto verde */
+  --emerald: #009d71; /* verde esmeralda: botones, indicadores, destacados */
+  --mint: #5ccda7; /* verde menta: pequeños detalles y ornamentos */
+  --aqua: #98ffe0; /* verde agua claro: brillos y transiciones */
+  --ivory: #f8f5ee; /* marfil */
+  --burgundy: #672d42; /* borgoña: acentos románticos */
+  --gold: #c5a46d; /* dorado champagne: líneas y separadores */
+  --rose: #e8d5d4; /* rosa empolvado: acentos cálidos */
 
   /* Derivados */
-  --mint-soft: #e4f6ee;
-  --mint-deep: #8fdcbf;
-  --emerald-deep: #007a55; /* texto verde sobre marfil (contraste AA) */
-  --emerald-dark: #00573d;
-  --emerald-soft: #d2f1e5;
-  --emerald-mist: #ecf8f2;
+  --cream: #f3ecdf; /* crema cálida: fondos de pantalla */
+  --cream-deep: #ebe1cf;
+  --mint-soft: #e9f4ee; /* superficies con un susurro de verde */
+  --mint-deep: #5ccda7; /* texto menta sobre fondos oscuros */
+  --emerald-deep: #026842; /* texto verde sobre marfil (contraste AA) */
+  --emerald-dark: #003817;
+  --emerald-soft: #dcefe5;
+  --emerald-mist: #f0f5ef;
   --linen: #f2efe7;
   --gold-deep: #a5834c;
   --burgundy-deep: #4a1f30;
   --burgundy-ink: #3a1726;
-  --forest-deep: #1b3a2f;
-  --forest-night: #12271f;
+  --forest-night: #0a2b1a; /* fondo oscuro puntual (bosque profundo atenuado) */
+  --forest-abyss: #05170e;
   --ivory-warm: #f1ebdf;
   --gold-soft: #e2cfa8;
   --ink: #2a2723;
@@ -44,7 +48,7 @@
   --radius: 14px;
 
   --shadow-paper: 0 1px 1px rgba(60, 40, 30, 0.04), 0 8px 20px -6px rgba(60, 40, 30, 0.12), 0 30px 60px -20px rgba(60, 40, 30, 0.18);
-  --shadow-soft: 0 10px 30px -12px rgba(49, 92, 76, 0.28);
+  --shadow-soft: 0 10px 30px -12px rgba(2, 104, 66, 0.22);
 
   /* Textura de papel (ruido muy sutil) */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

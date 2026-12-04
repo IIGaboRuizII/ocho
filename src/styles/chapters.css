@@ -2,7 +2,7 @@
    01 — PORTADA
    ================================================================ */
 .app:has(.chapter-layer.is-current .ch-cover) .progress {
-  background: linear-gradient(to bottom, rgba(191, 232, 215, 0.96), rgba(191, 232, 215, 0));
+  background: linear-gradient(to bottom, rgba(243, 236, 223, 0.96), rgba(243, 236, 223, 0));
 }
 .ch-cover {
   background:
@@ -353,7 +353,7 @@
   transform: translateX(-50%) rotate(-3deg);
 }
 .tape-alt .snap__btn::before {
-  background-color: rgba(0, 179, 124, 0.35);
+  background-color: rgba(0, 157, 113, 0.35);
 }
 .tape-corners .snap__btn::before {
   top: -8px;
@@ -371,7 +371,7 @@
   top: -9px;
   right: -16px;
   transform: rotate(38deg);
-  background-color: rgba(0, 179, 124, 0.3);
+  background-color: rgba(0, 157, 113, 0.3);
 }
 
 /* Aparición: la foto "cae" sobre la página */
@@ -526,7 +526,7 @@
   border-radius: var(--radius);
   background: #fffdf8;
   border: 1px solid rgba(103, 45, 66, 0.1);
-  box-shadow: 0 10px 26px -20px rgba(49, 92, 76, 0.5);
+  box-shadow: 0 10px 26px -20px rgba(2, 104, 66, 0.5);
   overflow: hidden;
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s, border-color 0.45s;
 }
@@ -534,14 +534,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, transparent 60%, rgba(191, 232, 215, 0.45));
+  background: linear-gradient(120deg, transparent 60%, rgba(152, 255, 224, 0.45));
   opacity: 0;
   transition: opacity 0.45s;
 }
 .stage-card:hover {
   transform: translateY(-3px);
   border-color: rgba(103, 45, 66, 0.3);
-  box-shadow: 0 18px 34px -20px rgba(49, 92, 76, 0.6);
+  box-shadow: 0 18px 34px -20px rgba(2, 104, 66, 0.6);
 }
 .stage-card:hover::after {
   opacity: 1;
@@ -706,7 +706,7 @@
 .tl__card:hover {
   transform: translateX(4px);
   border-color: rgba(103, 45, 66, 0.3);
-  box-shadow: 0 12px 24px -18px rgba(49, 92, 76, 0.6);
+  box-shadow: 0 12px 24px -18px rgba(2, 104, 66, 0.6);
 }
 .tl__item.is-upcoming .tl__card {
   background: transparent;
@@ -797,7 +797,7 @@
   background: var(--ivory);
   background-image: var(--paper-grain);
   border-radius: 22px 22px 0 0;
-  box-shadow: 0 -20px 50px -20px rgba(18, 39, 31, 0.5);
+  box-shadow: 0 -20px 50px -20px rgba(0, 56, 23, 0.5);
 }
 .memory::before,
 .song-detail::before {
@@ -900,7 +900,7 @@
    ================================================================ */
 .ch-songs {
   background:
-    radial-gradient(80% 50% at 100% 0%, rgba(191, 232, 215, 0.7), transparent 70%),
+    radial-gradient(80% 50% at 100% 0%, rgba(152, 255, 224, 0.7), transparent 70%),
     var(--ivory);
 }
 .songs-wrap {
@@ -1250,7 +1250,7 @@ li:nth-child(even) .song__cover {
   background: var(--ivory);
   background-image: var(--paper-grain);
   border: 1px solid rgba(197, 164, 109, 0.5);
-  box-shadow: 0 14px 28px -20px rgba(49, 92, 76, 0.55);
+  box-shadow: 0 14px 28px -20px rgba(2, 104, 66, 0.55);
   text-align: center;
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s;
   transform-style: preserve-3d;
@@ -1265,7 +1265,7 @@ li:nth-child(even) .song__cover {
 }
 .gift:hover {
   transform: translateY(-4px) rotateX(4deg);
-  box-shadow: 0 22px 34px -20px rgba(49, 92, 76, 0.65);
+  box-shadow: 0 22px 34px -20px rgba(2, 104, 66, 0.65);
 }
 .gift__num {
   font-family: var(--font-serif);
@@ -1349,7 +1349,7 @@ li:nth-child(even) .song__cover {
   border-radius: 18px;
   background: var(--ivory);
   background-image: var(--paper-grain);
-  box-shadow: 0 40px 80px -30px rgba(18, 39, 31, 0.7);
+  box-shadow: 0 40px 80px -30px rgba(0, 56, 23, 0.7);
   transform-origin: left center;
   animation: card-unfold 0.8s var(--ease-out) both;
 }
@@ -1463,7 +1463,7 @@ li:nth-child(even) .song__cover {
 .ch-video {
   background:
     radial-gradient(60% 50% at 50% 40%, rgba(103, 45, 66, 0.45), transparent 70%),
-    linear-gradient(180deg, var(--forest-night), #0c1a15);
+    linear-gradient(180deg, var(--forest-night), var(--forest-abyss));
   color: var(--ivory);
   animation: cinema-dim 1.4s var(--ease-out) both;
 }
@@ -1670,7 +1670,7 @@ li:nth-child(even) .song__cover {
   background: var(--ivory);
   background-image:
     var(--paper-grain),
-    repeating-linear-gradient(180deg, transparent 0 35px, rgba(49, 92, 76, 0.06) 35px 36px);
+    repeating-linear-gradient(180deg, transparent 0 35px, rgba(2, 104, 66, 0.06) 35px 36px);
   border-radius: 3px;
   box-shadow: var(--shadow-paper);
   transform-origin: top center;
@@ -1763,8 +1763,8 @@ li:nth-child(even) .song__cover {
 .ch-countdown {
   background:
     radial-gradient(90% 60% at 50% 110%, rgba(103, 45, 66, 0.55), transparent 70%),
-    radial-gradient(60% 40% at 50% -10%, rgba(191, 232, 215, 0.12), transparent 70%),
-    linear-gradient(180deg, var(--forest-night), #0b1813);
+    radial-gradient(60% 40% at 50% -10%, rgba(152, 255, 224, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--forest-night), var(--forest-abyss));
   color: var(--ivory);
   display: flex;
   flex-direction: column;
@@ -1914,36 +1914,20 @@ li:nth-child(even) .song__cover {
    V2 — IDENTIDAD ESMERALDA Y DETALLES ROMÁNTICOS
    ================================================================ */
 
-/* Portada: fondo esmeralda protagonista, carta marfil */
-.app:has(.chapter-layer.is-current .ch-cover) .progress {
-  background: linear-gradient(to bottom, rgba(0, 150, 104, 0.96), rgba(0, 150, 104, 0));
-  color: var(--ivory);
-}
-.app:has(.chapter-layer.is-current .ch-cover) .progress__label,
-.app:has(.chapter-layer.is-current .ch-cover) .progress__num {
-  color: var(--ivory);
-}
-.app:has(.chapter-layer.is-current .ch-cover) .progress__seg span {
-  background: rgba(248, 245, 238, 0.3);
-}
-.app:has(.chapter-layer.is-current .ch-cover) .progress__seg.is-current span::after {
-  background: var(--ivory);
-}
-.app:has(.chapter-layer.is-current .ch-cover) .sound-toggle[aria-pressed='true'] {
-  color: var(--ivory);
-}
+/* Portada: papel crema, carta marfil y detalles verdes discretos */
 .ch-cover {
   background:
-    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 65%),
-    radial-gradient(80% 60% at 100% 100%, rgba(103, 45, 66, 0.28), transparent 65%),
-    radial-gradient(70% 50% at 0% 100%, rgba(197, 164, 109, 0.22), transparent 70%),
-    linear-gradient(170deg, #00b37c, #009a6b 60%, #008a60);
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.6), transparent 65%),
+    radial-gradient(70% 50% at 100% 100%, rgba(232, 213, 212, 0.55), transparent 65%),
+    radial-gradient(60% 45% at 0% 100%, rgba(152, 255, 224, 0.16), transparent 70%),
+    linear-gradient(170deg, var(--cream), var(--cream-deep));
 }
 .cover-letter {
   box-shadow:
-    0 2px 2px rgba(0, 60, 40, 0.08),
-    0 18px 40px -10px rgba(0, 60, 40, 0.35),
-    0 50px 90px -30px rgba(40, 20, 25, 0.45);
+    0 0 0 1px rgba(197, 164, 109, 0.28),
+    0 2px 2px rgba(60, 40, 30, 0.06),
+    0 18px 40px -12px rgba(60, 40, 30, 0.22),
+    0 50px 90px -30px rgba(74, 31, 48, 0.28);
 }
 .cover-letter__sprig {
   position: absolute;
@@ -1972,7 +1956,7 @@ li:nth-child(even) .song__cover {
 /* Historia */
 .stage-card--1 {
   background: var(--emerald-mist);
-  border-color: rgba(0, 179, 124, 0.25);
+  border-color: rgba(0, 157, 113, 0.25);
 }
 .stage-card__index {
   color: var(--emerald-deep);
@@ -1982,7 +1966,7 @@ li:nth-child(even) .song__cover {
 }
 .tl__dot {
   border-color: var(--emerald);
-  box-shadow: 0 0 0 4px rgba(0, 179, 124, 0.12);
+  box-shadow: 0 0 0 4px rgba(0, 157, 113, 0.12);
 }
 .tl__date {
   color: var(--emerald-deep);
@@ -1994,7 +1978,7 @@ li:nth-child(even) .song__cover {
 /* Canciones */
 .ch-songs {
   background:
-    radial-gradient(80% 50% at 100% 0%, rgba(0, 179, 124, 0.16), transparent 70%),
+    radial-gradient(80% 50% at 100% 0%, rgba(152, 255, 224, 0.15), transparent 70%),
     radial-gradient(60% 40% at 0% 100%, rgba(232, 213, 212, 0.6), transparent 70%),
     var(--ivory);
 }
@@ -2027,8 +2011,8 @@ li:nth-child(even) .song__cover {
 .ch-gifts {
   background:
     radial-gradient(70% 50% at 0% 100%, rgba(232, 213, 212, 0.75), transparent 70%),
-    radial-gradient(60% 40% at 100% 0%, rgba(0, 179, 124, 0.18), transparent 70%),
-    var(--emerald-mist);
+    radial-gradient(60% 40% at 100% 0%, rgba(152, 255, 224, 0.14), transparent 70%),
+    var(--ivory);
 }
 .gift__num {
   color: var(--emerald-deep);
@@ -2052,8 +2036,8 @@ li:nth-child(even) .song__cover {
 .ch-video {
   background:
     radial-gradient(60% 50% at 50% 40%, rgba(103, 45, 66, 0.42), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, rgba(0, 179, 124, 0.16), transparent 70%),
-    linear-gradient(180deg, var(--forest-night), #0c1a15);
+    radial-gradient(50% 40% at 0% 100%, rgba(0, 157, 113, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--forest-night), var(--forest-abyss));
 }
 .video-poster__sprig {
   position: relative;
@@ -2093,8 +2077,8 @@ li:nth-child(even) .song__cover {
 .ch-countdown {
   background:
     radial-gradient(90% 60% at 50% 110%, rgba(103, 45, 66, 0.5), transparent 70%),
-    radial-gradient(60% 40% at 50% -10%, rgba(0, 179, 124, 0.18), transparent 70%),
-    linear-gradient(180deg, var(--forest-night), #0b1813);
+    radial-gradient(60% 40% at 50% -10%, rgba(0, 157, 113, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--forest-night), var(--forest-abyss));
 }
 .countdown-flourish {
   animation: fade-up 1.6s var(--ease-out) both 2s;
@@ -2106,42 +2090,44 @@ li:nth-child(even) .song__cover {
   fill: var(--emerald);
   stroke: none;
 }
-.app:has(.chapter-layer.is-current .ch-cover) .chapter-nav::before {
-  background: linear-gradient(to top, rgba(0, 138, 96, 0.9), transparent);
-}
-.app:has(.chapter-layer.is-current .ch-cover) .chapter-nav__btn--next {
-  background: var(--ivory);
-  color: var(--burgundy);
-  border-color: var(--ivory);
-}
 
 /* ================================================================
-   INTERLUDIOS FOTOGRÁFICOS (pausas dentro de los capítulos)
+   INTERLUDIOS FOTOGRÁFICOS (pantallas propias entre capítulos)
    ================================================================ */
+.ch-interlude {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(152, 255, 224, 0.14), transparent 70%),
+    radial-gradient(55% 40% at 100% 100%, rgba(232, 213, 212, 0.45), transparent 70%),
+    var(--ivory);
+}
+.ch-interlude::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--paper-grain);
+  pointer-events: none;
+}
+/* marco fino de página de álbum */
+.ch-interlude::after {
+  content: '';
+  position: fixed;
+  inset: calc(var(--top-h) + 8px) 12px calc(var(--bottom-h) - 4px);
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
 .interlude {
   position: relative;
   max-width: 1120px;
-  margin: clamp(48px, 9vw, 96px) auto clamp(16px, 4vw, 40px);
-  padding: clamp(28px, 6vw, 56px) clamp(14px, 4vw, 48px) clamp(30px, 6vw, 56px);
-}
-/* banda de papel con bordes difuminados: se siente como una pausa, no como una tarjeta */
-.interlude::before {
-  content: '';
-  position: absolute;
-  inset: 0 -6vw;
-  z-index: -1;
-  background:
-    var(--paper-grain),
-    linear-gradient(180deg, transparent, rgba(0, 179, 124, 0.07) 18%, rgba(232, 213, 212, 0.32) 60%, transparent);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  pointer-events: none;
-}
-.interlude--prelude {
-  margin-top: 0;
-  margin-bottom: clamp(36px, 7vw, 72px);
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 4vw, 36px) clamp(22px, 4vw, 48px);
 }
 .interlude__label {
+  animation: fade-up 0.9s var(--ease-out) both 0.25s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2236,7 +2222,7 @@ li:nth-child(even) .song__cover {
   transition: transform 0.3s var(--ease-out);
 }
 .interlude__next:hover {
-  background: rgba(0, 179, 124, 0.1);
+  background: rgba(0, 157, 113, 0.1);
 }
 .interlude__next:hover svg {
   transform: translateX(4px);
@@ -2253,9 +2239,9 @@ li:nth-child(even) .song__cover {
   align-items: flex-start;
   gap: clamp(6px, 1.4vw, 14px);
   padding: 26px clamp(8px, 2vw, 18px);
-  background: #18221e;
+  background: #0f2a1b;
   border-radius: 4px;
-  box-shadow: 0 26px 50px -28px rgba(18, 39, 31, 0.8);
+  box-shadow: 0 26px 50px -28px rgba(0, 56, 23, 0.8);
   transform: rotate(-1.2deg);
 }
 .film__strip--1 {
@@ -2286,62 +2272,32 @@ li:nth-child(even) .song__cover {
 }
 .film__frame .snap__btn {
   padding: 0;
-  background: #0d1411;
+  background: #0a1f13;
   box-shadow: none;
 }
 .film__frame .snap__img {
-  background: #0d1411;
+  background: #0a1f13;
 }
 .film__frame .snap__btn:hover,
 .film__frame .snap__btn:focus-visible {
   transform: translateY(-4px) scale(1.03);
 }
 
-/* Interludio en un capítulo oscuro (video) */
-.interlude--dark::before {
-  background:
-    radial-gradient(60% 70% at 50% 50%, rgba(0, 179, 124, 0.1), transparent 70%),
-    linear-gradient(180deg, transparent, rgba(248, 245, 238, 0.03) 30%, transparent);
-}
-.interlude--dark .interlude__label {
-  color: var(--mint-deep);
-}
-.interlude--dark .interlude__next {
-  color: var(--ivory);
-}
-.interlude--dark .interlude__next .hand {
-  color: var(--mint-deep);
-}
-.interlude--dark .interlude__next:hover {
-  background: rgba(248, 245, 238, 0.08);
-}
-.interlude--dark .snap--corners .corner {
-  background: var(--gold);
-}
-.interlude--dark .snap--corners .snap__img {
-  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
-}
-.ch-video .interlude {
-  margin-top: 0;
-  padding-bottom: clamp(40px, 8vw, 72px);
-}
-
 /* ================================================================
    07 — GALERÍA · Créditos finales
    ================================================================ */
 .ch-credits {
-  color: var(--ivory);
+  color: var(--ink);
   background:
-    radial-gradient(80% 50% at 50% 0%, rgba(0, 179, 124, 0.16), transparent 70%),
-    radial-gradient(60% 40% at 50% 100%, rgba(103, 45, 66, 0.35), transparent 70%),
-    linear-gradient(180deg, var(--forest-night), #0b1813 70%, #0a1511);
+    radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(232, 213, 212, 0.5), transparent 70%),
+    radial-gradient(50% 30% at 100% 60%, rgba(152, 255, 224, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--cream), var(--ivory) 40%, var(--cream));
 }
 .credits-grain {
   position: fixed;
   inset: 0;
   background-image: var(--paper-grain);
-  opacity: 0.6;
-  mix-blend-mode: screen;
   pointer-events: none;
 }
 .credits {
@@ -2361,14 +2317,14 @@ li:nth-child(even) .song__cover {
   font-style: italic;
   font-size: clamp(40px, 9vw, 76px);
   line-height: 1;
-  color: var(--ivory);
+  color: var(--forest-deep);
 }
 .credits__lead {
   max-width: 30em;
   margin: 16px auto 0;
   font-family: var(--font-serif);
   font-size: 19px;
-  color: rgba(248, 245, 238, 0.72);
+  color: var(--ink-soft);
 }
 .credits__play {
   display: inline-flex;
@@ -2376,13 +2332,13 @@ li:nth-child(even) .song__cover {
   gap: 10px;
   margin-top: 26px;
   padding: 12px 20px;
-  border: 1px solid rgba(226, 207, 168, 0.4);
+  border: 1px solid rgba(197, 164, 109, 0.6);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: var(--forest);
   transition: background 0.3s, border-color 0.3s;
 }
 .credits__play svg {
@@ -2392,7 +2348,7 @@ li:nth-child(even) .song__cover {
 }
 .credits__play:hover,
 .credits__play[aria-pressed='true'] {
-  background: rgba(0, 179, 124, 0.16);
+  background: rgba(0, 157, 113, 0.1);
   border-color: var(--emerald);
 }
 
@@ -2424,10 +2380,13 @@ li:nth-child(even) .song__cover {
   display: block;
   width: 100%;
   padding: 8px 8px 0;
-  background: #f8f5ee;
+  background: #fffdf8;
   cursor: zoom-in;
   transform: rotate(var(--rot));
-  box-shadow: 0 36px 70px -30px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(197, 164, 109, 0.22),
+    0 2px 3px rgba(60, 40, 30, 0.06),
+    0 30px 50px -28px rgba(74, 31, 48, 0.5);
   transition: transform 0.6s var(--ease-out);
 }
 .reel__print:hover,
@@ -2464,12 +2423,13 @@ li:nth-child(even) .song__cover {
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--mint-deep);
+  color: var(--emerald-deep);
 }
 .reel__names {
   font-family: var(--font-serif);
+  font-style: italic;
   font-size: clamp(24px, 5.4vw, 36px);
-  color: var(--gold-soft);
+  color: var(--burgundy);
 }
 .credits__end {
   display: grid;
@@ -2491,13 +2451,13 @@ li:nth-child(even) .song__cover {
   line-height: 1;
 }
 .credits__fin s {
-  color: rgba(248, 245, 238, 0.45);
+  color: rgba(0, 56, 23, 0.4);
   text-decoration-thickness: 2px;
   text-decoration-color: var(--emerald);
 }
 .credits__fin .hand {
   font-size: clamp(34px, 8vw, 54px);
-  color: var(--mint-deep);
+  color: var(--emerald-deep);
   transform: rotate(-4deg);
 }
 .credits__ending {
@@ -2505,20 +2465,11 @@ li:nth-child(even) .song__cover {
   align-items: center;
   gap: 10px;
   font-size: 26px;
-  color: var(--gold-soft);
+  color: var(--gold-deep);
 }
 .credits__ending .orn-heart {
   width: 16px;
-  color: var(--emerald);
-}
-.credits__next {
-  color: var(--ivory);
-}
-.credits__next .hand {
-  color: var(--mint-deep);
-}
-.credits__next:hover {
-  background: rgba(248, 245, 238, 0.08);
+  color: var(--burgundy);
 }
 
 /* Aparición tipo créditos: sube y se enfoca */
@@ -2561,10 +2512,5 @@ li:nth-child(even) .song__cover {
   }
   .reel__credit {
     grid-column: 1 / -1;
-  }
-}
-@media (max-width: 899px) {
-  .interlude::before {
-    inset: 0;
   }
 }

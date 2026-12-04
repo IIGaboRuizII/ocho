@@ -1,19 +1,27 @@
 import { chapters } from '../data/site'
+import { steps } from '../data/steps'
+import { AmbientToggle } from './AmbientToggle'
 import { SoundToggle } from './SoundToggle'
 
 type Props = {
-  index: number
+  step: number
   onPrev: () => void
   onNext: () => void
-  onGo: (i: number) => void
+  onGoChapter: (chapter: number) => void
   theme: 'light' | 'dark'
 }
 
-/** Indicador de progreso superior + botones anterior/siguiente. */
-export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
-  const current = chapters[index]
-  const next = chapters[index + 1]
-  const prev = chapters[index - 1]
+/**
+ * Indicador de progreso superior + botones anterior/siguiente.
+ * La barra muestra solo los 8 capítulos; en un interludio se queda en el
+ * capítulo al que acompaña y el indicador muestra su número (1.1, 2.1…).
+ */
+export function ChapterNav({ step, onPrev, onNext, onGoChapter, theme }: Props) {
+  const current = steps[step]
+  const index = current.chapter
+  const inInterlude = current.kind === 'interlude'
+  const next = steps[step + 1]
+  const prev = steps[step - 1]
   return (
     <>
       <header className={`progress progress--${theme}`}>
@@ -23,8 +31,8 @@ export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
               <li key={c.id}>
                 <button
                   type="button"
-                  className={`progress__seg ${i < index ? 'is-past' : ''} ${i === index ? 'is-current' : ''}`}
-                  onClick={() => onGo(i)}
+                  className={`progress__seg ${i < index ? 'is-past' : ''} ${i === index ? 'is-current' : ''} ${i === index && inInterlude ? 'is-interlude' : ''}`}
+                  onClick={() => onGoChapter(i)}
                   aria-label={`Capítulo ${c.number}: ${c.title}`}
                   aria-current={i === index ? 'step' : undefined}
                 >
@@ -34,14 +42,17 @@ export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
             ))}
           </ol>
         </nav>
-        <p className="progress__label" aria-live="polite">
-          <span className="progress__num">{current.number}</span>
-          <span className="progress__title">{current.title}</span>
+        <div className={`progress__label ${inInterlude ? 'is-interlude' : ''}`}>
+          <p className="progress__now" aria-live="polite">
+            <span className="progress__num">{current.number}</span>
+            <span className="progress__title">{current.title}</span>
+          </p>
           <span className="progress__count">
-            {current.number} / {String(chapters.length).padStart(2, '0')}
+            {chapters[index].number} / {String(chapters.length).padStart(2, '0')}
           </span>
+          <AmbientToggle />
           <SoundToggle />
-        </p>
+        </div>
       </header>
 
       <div className={`chapter-nav chapter-nav--${theme}`}>
@@ -50,7 +61,7 @@ export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
           className="chapter-nav__btn chapter-nav__btn--prev"
           onClick={onPrev}
           disabled={!prev}
-          aria-label={prev ? `Capítulo anterior: ${prev.title}` : 'No hay capítulo anterior'}
+          aria-label={prev ? `Anterior: ${prev.title}` : 'No hay capítulo anterior'}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
@@ -62,7 +73,7 @@ export function ChapterNav({ index, onPrev, onNext, onGo, theme }: Props) {
           className="chapter-nav__btn chapter-nav__btn--next"
           onClick={onNext}
           disabled={!next}
-          aria-label={next ? `Capítulo siguiente: ${next.title}` : 'Último capítulo'}
+          aria-label={next ? `Siguiente: ${next.title}` : 'Último capítulo'}
         >
           {next && <span className="chapter-nav__hint">{next.title}</span>}
           <svg viewBox="0 0 24 24" aria-hidden="true">

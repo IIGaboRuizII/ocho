@@ -5,9 +5,10 @@ import { Lightbox, pad, photosByNumber, ratioOf, SnapImage, useIsDesktop, usePho
 import { Reveal } from './Reveal'
 
 /**
- * INTERLUDIO FOTOGRÁFICO — pausa visual dentro de un capítulo.
- * No es un capítulo: no cambia el progreso ni la navegación.
- * Tocar una foto abre la vista ampliada (capa aparte), nunca cambia de capítulo.
+ * INTERLUDIO FOTOGRÁFICO — pantalla propia entre dos capítulos.
+ * No es un capítulo: la barra de progreso se queda en el capítulo al que
+ * acompaña y se numera 1.1, 2.1… Tocar una foto abre la vista ampliada
+ * (capa aparte), nunca cambia de pantalla.
  */
 
 type Frame = 'polaroid' | 'print' | 'taped' | 'corners'
@@ -19,9 +20,9 @@ const LAYOUTS: Record<Exclude<InterludeLayout, 'film'>, { desktop: Slot[]; mobil
   // Copia grande + polaroid + foto pegada con cinta
   trio: {
     desktop: [
-      { s: 40, y: 34, rot: -1.8, frame: 'print', tape: 'tape-top' },
-      { s: 34, x: -2.5, rot: 2.6, z: 2, frame: 'polaroid' },
-      { s: 28, x: -2, y: 96, rot: -3.4, frame: 'taped', tape: 'tape-side' },
+      { s: 36, y: 34, rot: -1.8, frame: 'print', tape: 'tape-top' },
+      { s: 32, x: -2.5, rot: 2.6, z: 2, frame: 'polaroid' },
+      { s: 27, x: -2, y: 96, rot: -3.4, frame: 'taped', tape: 'tape-side' },
     ],
     mobile: [
       { s: 70, rot: -1.2, frame: 'print', tape: 'tape-top' },
@@ -61,12 +62,14 @@ const widthOf = (s: number, ratio: number) => Math.min(96, Math.max(18, s * Math
 
 type Props = {
   id: InterludeId
-  /** Enlace suave al capítulo siguiente (interludios al final de un capítulo). */
-  next?: { label: string; onClick: () => void }
-  className?: string
+  /** Numeración secundaria: 1.1, 2.1… */
+  number: string
+  /** Título de la pantalla siguiente (para el enlace "sigue") */
+  next?: string
+  onNext: () => void
 }
 
-export function Interlude({ id, next, className = '' }: Props) {
+export function InterludeScreen({ id, number, next, onNext }: Props) {
   const data = interludes[id]
   const photos = photosByNumber(data.photos)
   const desktop = useIsDesktop()
@@ -96,12 +99,13 @@ export function Interlude({ id, next, className = '' }: Props) {
   }
 
   return (
-    <section className={`interlude interlude--${data.layout} ${className}`} aria-label={`Interludio fotográfico ${data.numeral}`}>
-      <Reveal as="p" className="interlude__label" effect="fade">
+    <section className={`ch ch-interlude interlude--${data.layout}`} aria-label={`Interludio ${number}`}>
+      <div className="interlude">
+      <p className="interlude__label" tabIndex={-1} data-chapter-title>
         <span aria-hidden="true" />
-        Interludio · {data.numeral}
+        Interludio <b>{number}</b>
         <span aria-hidden="true" />
-      </Reveal>
+      </p>
 
       {data.layout === 'film' ? (
         <FilmStrip count={photos.length} desktop={desktop} ratios={photos.map(ratioOf)} render={(i) => snap(i, 'print')} />
@@ -136,15 +140,16 @@ export function Interlude({ id, next, className = '' }: Props) {
       {data.layout === 'trio' && <Sprig className="interlude__sprig" />}
 
       {next && (
-        <button type="button" className="interlude__next" onClick={next.onClick}>
+        <button type="button" className="interlude__next" onClick={onNext}>
           <span className="hand">sigue</span>
-          <span className="interlude__next-title">{next.label}</span>
+          <span className="interlude__next-title">{next}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
       )}
 
+      </div>
       <Lightbox photos={photos} index={viewer.open} onClose={viewer.close} onStep={viewer.step} />
     </section>
   )

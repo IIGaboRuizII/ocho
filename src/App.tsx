@@ -8,23 +8,26 @@ import { Gifts } from './chapters/Gifts'
 import { Video } from './chapters/Video'
 import { Letter } from './chapters/Letter'
 import { Countdown } from './chapters/Countdown'
+import { InterludeScreen } from './components/Interlude'
 import type { ChapterProps } from './chapters/types'
-import { chapters } from './data/site'
+import { chapters, type ChapterId } from './data/site'
+import { steps, stepOfChapter } from './data/steps'
+import { enableAmbient } from './lib/ambient'
 import { NavLockProvider, useNavLock } from './hooks/useNavLock'
 import { useSwipe } from './hooks/useSwipe'
 import { play } from './lib/sfx'
 
-/** Componente visual y tono (claro/oscuro) de cada capítulo, en el mismo orden que `chapters`. */
-const registry: { Component: ComponentType<ChapterProps>; theme: 'light' | 'dark' }[] = [
-  { Component: Cover, theme: 'light' },
-  { Component: Story, theme: 'light' },
-  { Component: Songs, theme: 'light' },
-  { Component: Gifts, theme: 'light' },
-  { Component: Video, theme: 'dark' },
-  { Component: Letter, theme: 'light' },
-  { Component: Gallery, theme: 'dark' },
-  { Component: Countdown, theme: 'dark' },
-]
+/** Componente visual y tono (claro/oscuro) de cada capítulo. */
+const registry: Record<ChapterId, { Component: ComponentType<ChapterProps>; theme: 'light' | 'dark' }> = {
+  portada: { Component: Cover, theme: 'light' },
+  historia: { Component: Story, theme: 'light' },
+  canciones: { Component: Songs, theme: 'light' },
+  regalos: { Component: Gifts, theme: 'light' },
+  video: { Component: Video, theme: 'dark' },
+  carta: { Component: Letter, theme: 'light' },
+  galeria: { Component: Gallery, theme: 'light' },
+  'cuenta-regresiva': { Component: Countdown, theme: 'dark' },
+}
 
 /**
  * La primera visita (sin #) siempre empieza en la portada, para no
@@ -32,7 +35,7 @@ const registry: { Component: ComponentType<ChapterProps>; theme: 'light' | 'dark
  */
 function indexFromHash() {
   const id = window.location.hash.replace('#', '')
-  const i = chapters.findIndex((c) => c.id === id)
+  const i = steps.findIndex((s) => s.hash === id)
   return i >= 0 ? i : 0
 }
 
@@ -55,13 +58,17 @@ function Experience() {
 
   const go = useCallback((target: number) => {
     const from = indexRef.current
-    if (target === from || target < 0 || target >= chapters.length) return
+    if (target === from || target < 0 || target >= steps.length) return
     const d = target > from ? 1 : -1
-    play(chapters[target].id === 'carta' ? 'letter' : 'page')
+    const step = steps[target]
+    // Efecto suave solo al entrar en un capítulo (los interludios son silenciosos).
+    if (step.kind === 'chapter') play(chapters[step.chapter].id === 'carta' ? 'letter' : 'page')
+    // La música ambiental empieza (con un fundido lento) al dejar la portada.
+    if (target > 0) enableAmbient()
     setDir(d)
     setLeaving({ index: from, dir: d })
     setIndex(target)
-    window.history.replaceState(null, '', `#${chapters[target].id}`)
+    window.history.replaceState(null, '', `#${step.hash}`)
   }, [])
 
   const next = useCallback(() => go(indexRef.current + 1), [go])
@@ -96,28 +103,59 @@ function Experience() {
     return () => window.removeEventListener('keydown', onKey)
   }, [isLocked, next, prev])
 
+  // Si se entra directamente a un capítulo posterior, la ambientación
+  // empieza con la primera interacción (nunca al cargar).
+  useEffect(() => {
+    const onFirst = () => {
+      if (indexRef.current > 0) enableAmbient()
+    }
+    window.addEventListener('pointerdown', onFirst)
+    window.addEventListener('keydown', onFirst)
+    return () => {
+      window.removeEventListener('pointerdown', onFirst)
+      window.removeEventListener('keydown', onFirst)
+    }
+  }, [])
+
   // Gestos táctiles.
   useSwipe(stageRef, { onLeft: next, onRight: prev, isLocked })
 
-  const { Component: Current, theme } = registry[index]
-  const Leaving = leaving ? registry[leaving.index].Component : null
+  const goChapter = useCallback((chapter: number) => go(stepOfChapter(chapter)), [go])
+  const theme = themeOf(index)
 
   return (
     <div className={`app theme-${theme}`}>
       <a className="skip-link" href="#main">
         Ir al contenido
       </a>
-      <ChapterNav index={index} onPrev={prev} onNext={next} onGo={go} theme={theme} />
+      <ChapterNav step={index} onPrev={prev} onNext={next} onGoChapter={goChapter} theme={theme} />
       <main id="main" className="stage" ref={stageRef}>
-        {Leaving && leaving && (
-          <div className={`chapter-layer is-leaving dir-${leaving.dir > 0 ? 'fwd' : 'back'}`} aria-hidden="true" inert key={`leave-${leaving.index}`}>
-            <Leaving onNext={next} onPrev={prev} />
+        {leaving && (
+          <div className={`chapter-layer is-leaving dir-${leaving.dir > 0 ? 'fwd' : 'back'} ${kindClass(leaving.index)}`} aria-hidden="true" inert key={`leave-${leaving.index}`}>
+            <StepView index={leaving.index} onNext={next} onPrev={prev} />
           </div>
         )}
-        <div className={`chapter-layer is-current dir-${dir > 0 ? 'fwd' : 'back'}`} key={`ch-${index}`}>
-          <Current onNext={next} onPrev={prev} />
+        <div className={`chapter-layer is-current dir-${dir > 0 ? 'fwd' : 'back'} ${kindClass(index)}`} key={`ch-${index}`}>
+          <StepView index={index} onNext={next} onPrev={prev} />
         </div>
       </main>
     </div>
   )
+}
+
+const kindClass = (i: number) => (steps[i].kind === 'interlude' ? 'is-interlude' : 'is-chapter')
+
+function themeOf(i: number): 'light' | 'dark' {
+  const step = steps[i]
+  return step.kind === 'interlude' ? 'light' : registry[chapters[step.chapter].id].theme
+}
+
+/** Pinta un paso del recorrido: un capítulo o un interludio. */
+function StepView({ index, onNext, onPrev }: { index: number } & ChapterProps) {
+  const step = steps[index]
+  if (step.kind === 'interlude') {
+    return <InterludeScreen id={step.interlude} number={step.number} next={steps[index + 1]?.title} onNext={onNext} />
+  }
+  const { Component } = registry[chapters[step.chapter].id]
+  return <Component onNext={onNext} onPrev={onPrev} />
 }
