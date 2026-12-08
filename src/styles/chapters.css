@@ -2650,16 +2650,16 @@ li:nth-child(even) .song__cover {
 .gift-card__print {
   display: block;
   width: 100%;
-  max-height: 62dvh;
   padding: 10px 10px 34px;
   background: #fff;
   box-shadow: 0 18px 34px -18px rgba(42, 30, 28, 0.55);
   transform: rotate(-1.2deg);
 }
 .gift-card__print img {
+  max-height: calc(62dvh - 44px);
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -3381,4 +3381,57 @@ li:nth-child(even) .song__cover {
 }
 .song-detail--special .song-detail__link {
   color: var(--gold-soft);
+}
+
+/* ================================================================
+   CARTA v4 — texto definitivo, lectura larga
+   ================================================================ */
+.paper__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 8vw, 50px);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--burgundy);
+  text-wrap: balance;
+  animation: fade-up 1s var(--ease-out) both 1.2s;
+}
+.paper__title + .paper__flourish {
+  margin: 14px auto 0;
+}
+.paper__greeting {
+  margin-top: 26px;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(30px, 7vw, 38px);
+  animation-delay: 1.5s;
+}
+.paper__body {
+  margin-top: 14px;
+}
+.paper__p {
+  font-size: clamp(18.5px, 4.6vw, 21.5px);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+.paper__p + .paper__p {
+  margin-top: 18px;
+}
+.paper__p--emphasis {
+  margin: 34px 0 !important;
+  padding: 22px 6px;
+  border-top: 1px solid rgba(197, 164, 109, 0.6);
+  border-bottom: 1px solid rgba(197, 164, 109, 0.6);
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(22px, 5.6vw, 27px);
+  line-height: 1.45;
+  color: var(--burgundy);
+}
+.paper__p--emphasis + .paper__p {
+  margin-top: 0;
+}
+.paper__signature {
+  font-size: clamp(42px, 10vw, 58px);
 }

@@ -144,8 +144,9 @@ function GiftMedia({ gift: g }: { gift: Gift }) {
   if (src) {
     return (
       <div className={`gift-card__photo ${g.extra === 'photo' ? 'gift-card__photo--special' : ''}`}>
-        <span className="gift-card__print" style={ratio ? { aspectRatio: String(ratio) } : undefined}>
+        <span className="gift-card__print">
           <img
+            style={ratio ? { aspectRatio: String(ratio) } : undefined}
             src={src}
             alt={g.name}
             decoding="async"

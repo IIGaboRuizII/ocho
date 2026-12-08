@@ -1,41 +1,38 @@
 /**
- * CAPÍTULO 07 — CARTA FINAL
+ * CAPÍTULO 06 — CARTA FINAL «Para mi pequeña Paula»
  * ------------------------------------------------------------------
- * TODO: INCORPORAR CARTA FINAL
- * Este texto es una carta GENÉRICA DE DEMOSTRACIÓN. Reemplaza los
- * párrafos sin tocar el diseño: puedes añadir o quitar párrafos en
- * cada parte. Cuando pongas la carta real, cambia `isPlaceholder` a
- * false para ocultar la etiqueta "Texto de demostración".
+ * El texto vive en  src/data/carta.txt , copiado EXACTAMENTE como lo
+ * entregó Gabo (8 de diciembre de 2026). No corregir nada: ni
+ * ortografía, ni puntuación, ni palabras, ni el orden de los párrafos.
+ *
+ * Aquí solo se interpreta su formato:
+ *  - "# …"   → título de la carta
+ *  - "**…**" → frase destacada (sin mostrar los asteriscos)
+ *  - primer párrafo → saludo
+ *  - los dos últimos → despedida y firma
  */
+import raw from './carta.txt?raw'
+
+const blocks = raw
+  .replace(/\r\n/g, '\n')
+  .split(/\n\s*\n/)
+  .map((b) => b.trim())
+  .filter(Boolean)
+
+const strip = (s: string) => s.replace(/^\*\*(.*)\*\*$/s, '$1')
+const isBold = (s: string) => /^\*\*.*\*\*$/s.test(s)
+
+const title = blocks[0].startsWith('# ') ? blocks.shift()!.slice(2) : ''
+const greeting = blocks.shift()!
+const signature = strip(blocks.pop()!)
+const closing = blocks.pop()!
+
+export type LetterParagraph = { text: string; emphasis?: boolean }
 
 export const letter = {
-  isPlaceholder: true,
-  placeholderLabel: 'Texto de demostración',
-  greeting: 'Querida Paula:',
-  sections: [
-    {
-      label: 'Lo que fue',
-      paragraphs: [
-        'Hay cosas que solo se entienden con el tiempo. Mirando hacia atrás, cada paso, incluso los que parecían pequeños, fue dibujando el camino que hoy recorremos.',
-        'Este párrafo es provisional. Aquí irá la parte de la carta dedicada a nuestra historia y a los años que nos trajeron hasta aquí.',
-      ],
-    },
-    {
-      label: 'Lo que es',
-      paragraphs: [
-        'Hoy quiero decirte, de la forma más sencilla que encuentre, lo que significas para mí.',
-        'Este párrafo es provisional. Aquí irá lo que eres en mi vida ahora, en lo cotidiano y en lo importante.',
-      ],
-    },
-    {
-      label: 'Lo que viene',
-      paragraphs: [
-        'No sé todo lo que viene, y está bien así. Lo que sí sé es que me gustaría descubrirlo contigo, sin prisa.',
-        'Este párrafo es provisional. Aquí irán los sueños, los planes y los momentos que quiero compartir contigo.',
-      ],
-    },
-  ],
-  closing: 'Con todo mi cariño,',
-  // TODO: REEMPLAZAR CON TEXTO DEFINITIVO (firma)
-  signature: 'Gabo',
+  title,
+  greeting,
+  paragraphs: blocks.map<LetterParagraph>((b) => (isBold(b) ? { text: strip(b), emphasis: true } : { text: b })),
+  closing,
+  signature,
 }
