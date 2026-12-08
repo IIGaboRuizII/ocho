@@ -168,9 +168,9 @@ export const gifts: Gift[] = [
 /* LIBRO DE RAZONES — top 10                                           */
 /* ------------------------------------------------------------------ */
 /**
- * Textos copiados tal cual del libro original ("Paula's thoughts -
- * Volume II", sección "192 reasons why choose you"), en el orden que
- * eligió Gabo.
+ * En la web solo se muestran los números (#52, #162…): la idea es que
+ * Paula los busque en el libro físico. Los textos quedan aquí como
+ * referencia, copiados tal cual del libro original.
  */
 export const topReasons: { n: number; text: string }[] = [
   { n: 52, text: 'Porque no solo escogí una mujer, elegí una familia.' },

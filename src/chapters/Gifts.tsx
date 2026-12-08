@@ -180,17 +180,14 @@ function GiftMedia({ gift: g }: { gift: Gift }) {
   )
 }
 
-/** Libro de razones: el top 10, con el número original de cada razón. */
+/** Libro de razones: solo los números del top 10, para que Paula los busque en el libro. */
 function Reasons() {
   return (
     <ol className="reasons">
       {topReasons.map((r, i) => (
         <li key={r.n} className="reasons__item" style={{ animationDelay: `${0.5 + i * 0.08}s` }}>
           <span className="reasons__rank">{i + 1}</span>
-          <span className="reasons__body">
-            <span className="reasons__tag">#{r.n}</span>
-            <span className="reasons__text">{r.text}</span>
-          </span>
+          <span className="reasons__tag">#{r.n}</span>
         </li>
       ))}
     </ol>

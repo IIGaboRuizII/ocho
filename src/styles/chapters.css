@@ -3435,3 +3435,40 @@ li:nth-child(even) .song__cover {
 .paper__signature {
   font-size: clamp(42px, 10vw, 58px);
 }
+/* Top 10: solo los números, como fichas para buscar en el libro */
+.reasons {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.reasons__item {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding: 12px 14px;
+}
+.reasons__rank {
+  font-size: 26px;
+}
+.reasons__tag {
+  justify-self: end;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
+}
+@media (min-width: 760px) {
+  .reasons {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .reasons__item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2px;
+  }
+  .reasons__tag {
+    justify-self: center;
+  }
+}

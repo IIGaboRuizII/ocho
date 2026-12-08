@@ -42,11 +42,11 @@ export const cover = {
   to: 'Para Paula',
   // Nueve años de historia (desde febrero de 2017), contados en ocho capítulos.
   eyebrow: 'Nueve años de historia, ocho capítulos',
-  title: 'Ocho',
+  title: 'Nueve',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO (introducción de demostración)
   intro:
     'Hay historias que no empiezan con una fecha exacta, sino con pequeños encuentros que, sin darnos cuenta, lo van cambiando todo. Esto es una invitación a recorrer algunos de esos momentos, despacio, como se lee una carta que se guarda.',
-  question: '¿Por qué ocho?',
+  question: '¿Por qué nueve?',
   cta: 'Comenzar el recorrido',
   stamp: 'MMXVII', // 2017 en números romanos
 }
@@ -95,7 +95,7 @@ export const storyIntro = {
 /* CAPÍTULO 03 — CANCIONES (las canciones están en songs.ts)            */
 /* ------------------------------------------------------------------ */
 export const songsIntro = {
-  title: 'Ocho canciones, ocho sentimientos',
+  title: 'Nueve canciones, nueve sentimientos',
   kicker: 'Lo que suena cuando pienso en ti',
   text: 'Paula, hay muchas cosas que quisiera decirte y no siempre encuentro las palabras adecuadas. Por eso elegí estas canciones. Cada una guarda algo que siento por ti, algo que admiro de ti o algo que quisiera que nunca olvidaras.',
   specialKicker: 'Una canción más',
@@ -106,7 +106,7 @@ export const songsIntro = {
 /* CAPÍTULO 04 — REGALOS (los regalos están en gifts.ts)                */
 /* ------------------------------------------------------------------ */
 export const giftsIntro = {
-  title: 'Los nueve regalos de Paula',
+  title: 'Nueve regalos, nueve razones',
   kicker: 'La segunda capa de cada regalo',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
   text: 'Primero llegan a tus manos. Después, aquí, lo que significan. Toca una tarjeta para abrirla.',
