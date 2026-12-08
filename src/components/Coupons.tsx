@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { couponTexts as t, coupons, expiry, hiddenPhrase, rarities, type Coupon } from '../data/coupons'
 
 const STORAGE_KEY = 'paula-coupon-codes'
@@ -14,7 +14,7 @@ function readFound(): Set<string> {
 
 /**
  * Cuponera: los 22 cupones agrupados por rareza. Cada cupón esconde su
- * propio código; al tocarlo se descubre. Lo descubierto se recuerda en
+ * propio código; solo se abre después de confirmar que el cupón ya se usó. Lo descubierto se recuerda en
  * este dispositivo. La frase completa solo aparece cuando están los 22.
  */
 export function Coupons() {
@@ -81,6 +81,11 @@ export function Coupons() {
 
 function CouponTicket({ coupon: c, revealed, onReveal }: { coupon: Coupon; revealed: boolean; onReveal: () => void }) {
   const due = expiry[c.validity]
+  const [asking, setAsking] = useState(false)
+  const yesRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (asking) yesRef.current?.focus()
+  }, [asking])
   return (
     <article className={`coupon coupon--${c.rarity}`}>
       <div className="coupon__stub">
@@ -104,16 +109,43 @@ function CouponTicket({ coupon: c, revealed, onReveal }: { coupon: Coupon; revea
             <dd>{due ?? t.noExpiry}</dd>
           </div>
         </dl>
-        <button
-          type="button"
-          className={`coupon__code ${revealed ? 'is-revealed' : ''}`}
-          onClick={onReveal}
-          aria-label={revealed ? `Código: ${c.code}` : `${t.codeHint} del cupón ${c.number}`}
-          aria-pressed={revealed}
-        >
-          <span className="coupon__code-label">CODE</span>
-          {revealed ? <span className="coupon__code-word">{c.code}</span> : <span className="coupon__code-hint">{t.codeHint}</span>}
-        </button>
+        {asking && !revealed ? (
+          <div className="coupon__confirm" role="alertdialog" aria-labelledby={`cq-${c.number}`} aria-describedby={`ct-${c.number}`}>
+            <p className="coupon__confirm-title" id={`cq-${c.number}`}>
+              {t.confirmTitle}
+            </p>
+            <p className="coupon__confirm-text" id={`ct-${c.number}`}>
+              {t.confirmText}
+            </p>
+            <div className="coupon__confirm-actions">
+              <button type="button" className="coupon__confirm-no" onClick={() => setAsking(false)}>
+                {t.confirmNo}
+              </button>
+              <button
+                type="button"
+                ref={yesRef}
+                className="coupon__confirm-yes"
+                onClick={() => {
+                  setAsking(false)
+                  onReveal()
+                }}
+              >
+                {t.confirmYes}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className={`coupon__code ${revealed ? 'is-revealed' : ''}`}
+            onClick={() => !revealed && setAsking(true)}
+            aria-label={revealed ? `Código: ${c.code}` : `${t.codeHint}. Cupón ${c.number}`}
+            disabled={revealed}
+          >
+            <span className="coupon__code-label">CODE</span>
+            {revealed ? <span className="coupon__code-word">{c.code}</span> : <span className="coupon__code-hint">{t.codeHint}</span>}
+          </button>
+        )}
       </div>
     </article>
   )

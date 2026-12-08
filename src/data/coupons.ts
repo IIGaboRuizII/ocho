@@ -67,7 +67,12 @@ export const coupons: Coupon[] = [
 export const hiddenPhrase = 'YOU ARE MY FAVORITE PERSON, MY HOME, MY ADVENTURE, AND THE DREAM I WILL CHOOSE IN EVERY LIFE AND THE NEXT ONE.'
 
 export const couponTexts = {
-  codeHint: 'Toca para descubrir el código',
+  codeHint: 'Se abre cuando uses el cupón',
+  // Confirmación antes de mostrar un código
+  confirmTitle: '¿Ya usaste este cupón?',
+  confirmText: 'El código solo se abre una vez que el cupón ha sido usado.',
+  confirmYes: 'Sí, ya lo usé',
+  confirmNo: 'Todavía no',
   progress: (found: number, total: number) => `${found} de ${total} códigos descubiertos`,
   revealCta: 'Leer la frase escondida',
   phraseTitle: 'La frase escondida',

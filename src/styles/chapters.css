@@ -3472,3 +3472,61 @@ li:nth-child(even) .song__cover {
     justify-self: center;
   }
 }
+/* Confirmación antes de abrir un código */
+.coupon__code:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.coupon__confirm {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  color: var(--c-accent);
+  background: rgba(255, 255, 255, 0.5);
+  animation: fade-up 0.35s var(--ease-out) both;
+}
+.coupon--epic .coupon__confirm {
+  background: rgba(0, 0, 0, 0.18);
+}
+.coupon__confirm-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.coupon__confirm-text {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-soft);
+}
+.coupon__confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.coupon__confirm-actions button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.coupon__confirm-no {
+  color: var(--c-soft);
+  border: 1px solid currentColor;
+}
+.coupon__confirm-yes {
+  background: var(--emerald);
+  color: #003817;
+}
+.coupon__confirm-yes:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.coupon__confirm-actions button {
+  white-space: nowrap;
+}
