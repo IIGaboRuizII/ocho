@@ -55,7 +55,7 @@ export function ChapterNav({ step, onPrev, onNext, onGoChapter, theme }: Props) 
         </div>
       </header>
 
-      <div className={`chapter-nav chapter-nav--${theme}`}>
+      <div className={`chapter-nav chapter-nav--${theme} ${step === 0 ? "is-cover" : ""}`}>
         <button
           type="button"
           className="chapter-nav__btn chapter-nav__btn--prev"

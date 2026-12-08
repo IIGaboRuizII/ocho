@@ -1,5 +1,5 @@
 /**
- * CAPÍTULO 04 — OCHO CANCIONES
+ * CAPÍTULO 03 — NUEVE CANCIONES (ocho + «Sin miedo a nada», la novena)
  * ------------------------------------------------------------------
  * Enlaces reales de Spotify. Artistas y carátulas tomados de Spotify.
  * Textos definitivos de Gabo (4 de diciembre de 2026).
@@ -136,7 +136,7 @@ export const songs: Song[] = [
 /** Canción especial: fuera de la secuencia principal. */
 export const specialSong: Song = {
   id: 'sin-miedo-a-nada',
-  number: '❤',
+  number: '09',
   title: 'Sin miedo a nada',
   artist: 'Andreu Montesco',
   spotifyUrl: 'https://open.spotify.com/intl-es/track/4ZRVcRo4LnoQuv1szf4I4m?si=c09fa698924145de',

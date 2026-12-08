@@ -8,10 +8,13 @@ import { chapterById, songsIntro } from '../data/site'
 import { Heart } from '../components/Ornaments'
 import { playlist, songs, specialSong, spotifyEmbedUrl, type Song } from '../data/songs'
 
-/** CAPÍTULO 03 — Ocho canciones + una canción aparte. */
+/** Las nueve, en su orden: ocho + «Sin miedo a nada». */
+const allSongs = [...songs, specialSong]
+
+/** CAPÍTULO 03 — Nueve canciones: ocho + una canción aparte (la novena). */
 export function Songs() {
   const meta = chapterById('canciones')
-  const [open, setOpen] = useState<Song | null>(null)
+  const [open, setOpen] = useState<number | null>(null)
 
   return (
     <section className="ch ch-songs" aria-label={meta.title}>
@@ -23,7 +26,7 @@ export function Songs() {
         <ol className="songs">
           {songs.map((s, i) => (
             <Reveal as="li" key={s.id} delay={i * 70} effect="rise">
-              <button type="button" className="song" onClick={() => setOpen(s)} aria-label={`${s.number}. ${s.title}, de ${s.artist}. Abrir dedicatoria y reproductor`}>
+              <button type="button" className="song" onClick={() => setOpen(i)} aria-label={`${s.number}. ${s.title}, de ${s.artist}. Abrir dedicatoria y reproductor`}>
                 <span className="song__sleeve">
                   <span className="song__vinyl" aria-hidden="true" />
                   <Cover song={s} />
@@ -38,12 +41,14 @@ export function Songs() {
 
         <Reveal className="special" effect="ink">
           <p className="hand special__kicker">{songsIntro.specialKicker}</p>
-          <button type="button" className="special__card" onClick={() => setOpen(specialSong)} aria-label={`Canción especial: ${specialSong.title}, de ${specialSong.artist}. Abrir dedicatoria`}>
+          <button type="button" className="special__card" onClick={() => setOpen(allSongs.length - 1)} aria-label={`Canción especial: ${specialSong.title}, de ${specialSong.artist}. Abrir dedicatoria`}>
             <span className="special__cover">
               <Cover song={specialSong} />
             </span>
             <span className="special__text">
-              <span className="special__heart" aria-hidden="true">❤</span>
+              <span className="special__heart" aria-hidden="true">
+                <span className="special__num">{specialSong.number}</span> ❤
+              </span>
               <span className="special__title">{specialSong.title}</span>
               <span className="special__artist">{specialSong.artist}</span>
               <span className="special__cta">Leer dedicatoria</span>
@@ -57,7 +62,11 @@ export function Songs() {
         </a>
       </div>
 
-      <SongSheet song={open} onClose={() => setOpen(null)} />
+      <SongSheet
+        index={open}
+        onClose={() => setOpen(null)}
+        onStep={(d) => setOpen((c) => (c === null ? c : (c + d + allSongs.length) % allSongs.length))}
+      />
     </section>
   )
 }
@@ -72,28 +81,52 @@ function Cover({ song }: { song: Song }) {
   )
 }
 
-function SongSheet({ song, onClose }: { song: Song | null; onClose: () => void }) {
-  const last = useRef<Song | null>(null)
-  if (song) last.current = song
-  const s = last.current
+function SongSheet({ index, onClose, onStep }: { index: number | null; onClose: () => void; onStep: (d: number) => void }) {
+  const last = useRef<number | null>(null)
+  const sheet = useRef<HTMLElement>(null)
+  if (index !== null) last.current = index
+  const s = last.current === null ? null : allSongs[last.current]
+  useEffect(() => {
+    sheet.current?.scrollTo({ top: 0 })
+  }, [s?.id])
   if (!s) return null
   const special = s.id === specialSong.id
   const embed = spotifyEmbedUrl(s.spotifyUrl)
+  const prev = allSongs[(last.current! - 1 + allSongs.length) % allSongs.length]
+  const next = allSongs[(last.current! + 1) % allSongs.length]
 
   return (
-    <Overlay open={song !== null} onClose={onClose} label={s.title} variant={`sheet ${special ? 'sheet--special' : ''}`}>
-      <article className={`song-detail ${special ? 'song-detail--special' : ''}`}>
+    <Overlay
+      open={index !== null}
+      onClose={onClose}
+      label={s.title}
+      variant={`sheet ${special ? 'sheet--special' : ''}`}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') onStep(1)
+        if (e.key === 'ArrowLeft') onStep(-1)
+      }}
+    >
+      <article ref={sheet} className={`song-detail ${special ? 'song-detail--special' : ''}`} data-swipe-ignore>
         <CloseButton onClick={onClose} />
+        <div className="song-detail__swap" key={s.id}>
         <div className="song-detail__head">
           <span className="song-detail__cover">
             <Cover song={s} />
           </span>
           <div>
-            <p className="song-detail__num">{special ? 'Canción especial' : `Canción ${s.number}`}</p>
+            <p className="song-detail__num">
+              Canción {s.number} {special && '❤'} <span className="song-detail__of">de 09</span>
+            </p>
             <h3 className="song-detail__title">{s.title}</h3>
             <p className="song-detail__artist">{s.artist}</p>
           </div>
         </div>
+
+        {/* Reproductor oficial de Spotify: no se reproduce solo; se carga solo al abrir. */}
+        {embed && <SpotifyPlayer key={s.id} url={s.spotifyUrl} embed={embed} title={s.title} />}
+        <a className="song-detail__link" href={s.spotifyUrl} target="_blank" rel="noreferrer">
+          <SpotifyMark /> Abrir en Spotify
+        </a>
 
         <Heart filled className="song-detail__heart" />
         <p className="hand song-detail__dedication">{s.dedication}</p>
@@ -121,12 +154,28 @@ function SongSheet({ song, onClose }: { song: Song | null; onClose: () => void }
             </p>
           ))}
         </div>
+        </div>
 
-        {/* Reproductor oficial de Spotify: no se reproduce solo; se carga solo al abrir. */}
-        {embed && <SpotifyPlayer key={s.id} url={s.spotifyUrl} embed={embed} title={s.title} />}
-        <a className="song-detail__link" href={s.spotifyUrl} target="_blank" rel="noreferrer">
-          <SpotifyMark /> Abrir en Spotify
-        </a>
+        <nav className="song-detail__pager" aria-label="Otras canciones">
+          <button type="button" onClick={() => onStep(-1)} aria-label={`Canción anterior: ${prev.title}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            <span>
+              <small>{prev.number}</small>
+              {prev.title}
+            </span>
+          </button>
+          <button type="button" onClick={() => onStep(1)} aria-label={`Canción siguiente: ${next.title}`}>
+            <span>
+              <small>{next.number}</small>
+              {next.title}
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
       </article>
     </Overlay>
   )

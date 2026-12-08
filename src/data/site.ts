@@ -16,17 +16,17 @@ export const site = {
 /**
  * Orden de los capítulos. La galería va al final, antes de la cuenta
  * regresiva. No agregues capítulos principales nuevos: los interludios
- * fotográficos (interludes.ts) viven DENTRO de los capítulos. Los `id` se usan en la URL (#galeria).
+ * fotográficos (interludes.ts) son pantallas aparte que no cuentan como capítulo. Los `id` se usan en la URL (#galeria).
  */
 export const chapters = [
-  { id: 'portada', number: '01', title: 'Portada' },
+  { id: 'portada', number: '01', title: 'El comienzo' },
   { id: 'historia', number: '02', title: 'Nuestra historia' },
-  { id: 'canciones', number: '03', title: 'Ocho canciones' },
-  { id: 'regalos', number: '04', title: 'Ocho regalos, ocho razones' },
-  { id: 'video', number: '05', title: 'Video' },
-  { id: 'carta', number: '06', title: 'Carta final' },
-  { id: 'galeria', number: '07', title: 'Galería' },
-  { id: 'cuenta-regresiva', number: '08', title: 'Cuenta regresiva' },
+  { id: 'canciones', number: '03', title: 'Nueve canciones' },
+  { id: 'regalos', number: '04', title: 'Nueve regalos' },
+  { id: 'video', number: '05', title: 'Un recuerdo en movimiento' },
+  { id: 'carta', number: '06', title: 'Para mi pequeña Paula' },
+  { id: 'galeria', number: '07', title: 'Nuestros recuerdos' },
+  { id: 'cuenta-regresiva', number: '08', title: 'Un momento especial' },
 ] as const
 
 export type ChapterId = (typeof chapters)[number]['id']
@@ -40,7 +40,8 @@ export const chapterById = (id: ChapterId) => chapters.find((c) => c.id === id)!
 export const cover = {
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO (título o nombre provisional)
   to: 'Para Paula',
-  eyebrow: 'Una historia en ocho capítulos',
+  // Nueve años de historia (desde febrero de 2017), contados en ocho capítulos.
+  eyebrow: 'Nueve años de historia, ocho capítulos',
   title: 'Ocho',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO (introducción de demostración)
   intro:
@@ -54,7 +55,7 @@ export const cover = {
 /* CAPÍTULO 07 — GALERÍA (créditos finales; fotos en gallery.ts)         */
 /* ------------------------------------------------------------------ */
 export const galleryIntro = {
-  title: 'Galería',
+  title: 'Nuestros recuerdos',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
   kicker: 'Momentos que quiero guardar',
   text: 'Algunas imágenes no necesitan explicación. Toca cualquiera para verla completa.',
@@ -71,7 +72,7 @@ export const galleryIntro = {
     { role: 'Protagonistas', names: 'Paula y Gabo' },
     { role: 'Una historia de', names: 'G & P' },
     { role: 'Escenarios', names: 'Todos los lugares donde estuvimos juntos' },
-    { role: 'Banda sonora', names: 'Ocho canciones' },
+    { role: 'Banda sonora', names: 'Nueve canciones' },
   ],
   end: { struck: 'Fin', hand: 'continuará…' },
 }
@@ -105,7 +106,7 @@ export const songsIntro = {
 /* CAPÍTULO 04 — REGALOS (los regalos están en gifts.ts)                */
 /* ------------------------------------------------------------------ */
 export const giftsIntro = {
-  title: 'Ocho regalos, ocho razones',
+  title: 'Los nueve regalos de Paula',
   kicker: 'La segunda capa de cada regalo',
   // TODO: REEMPLAZAR CON TEXTO DEFINITIVO
   text: 'Primero llegan a tus manos. Después, aquí, lo que significan. Toca una tarjeta para abrirla.',

@@ -57,6 +57,14 @@ const paths: Record<IconName, ReactElement> = {
       <path d="M20 47c2-6 10-8 12-8s10 2 12 8" />
     </>
   ),
+  chosen: (
+    <>
+      <rect x="12" y="28" width="40" height="26" rx="2" />
+      <path d="M8 20h48v8H8zM32 20v34" />
+      <path d="M32 20c-3-7-13-9-13-3 0 3 6 3 13 3zM32 20c3-7 13-9 13-3 0 3-6 3-13 3z" />
+      <path d="M50 6l1.5 3.5L55 11l-3.5 1.5L50 16l-1.5-3.5L45 11l3.5-1.5z" />
+    </>
+  ),
   date: (
     <>
       <path d="M44 12a18 18 0 1 0 8 26 14 14 0 1 1-8-26z" />

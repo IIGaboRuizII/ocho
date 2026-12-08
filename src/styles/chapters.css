@@ -2543,3 +2543,842 @@ li:nth-child(even) .song__cover {
     grid-column: 1 / -1;
   }
 }
+
+/* ================================================================
+   REGALOS v4 — nueve tarjetas, aperturas propias, cuponera y razones
+   ================================================================ */
+.gifts {
+  grid-template-columns: repeat(2, 1fr);
+}
+.gifts__item--escogido {
+  grid-column: 1 / -1;
+}
+.gifts__item--escogido .gift {
+  aspect-ratio: auto;
+  min-height: 190px;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  justify-items: start;
+  align-content: center;
+  column-gap: 18px;
+  padding: 22px 26px;
+  text-align: left;
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(232, 213, 212, 0.9), transparent 60%),
+    var(--ivory);
+  background-image: var(--paper-grain);
+}
+.gifts__item--escogido .gift__num {
+  grid-column: 2;
+}
+.gifts__item--escogido .gift__art {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 88px;
+}
+.gifts__item--escogido .gift-icon {
+  width: 88px;
+}
+.gifts__item--escogido .gift__name,
+.gifts__item--escogido .gift__open {
+  grid-column: 2;
+}
+@media (min-width: 900px) {
+  .gifts {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .gifts__item--escogido {
+    grid-column: auto;
+  }
+  .gifts__item--escogido .gift {
+    aspect-ratio: 3 / 4;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: center;
+    text-align: center;
+    padding: 18px 12px 16px;
+  }
+  .gifts__item--escogido .gift__num,
+  .gifts__item--escogido .gift__art,
+  .gifts__item--escogido .gift__name,
+  .gifts__item--escogido .gift__open {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .gifts__item--escogido .gift__art {
+    width: 100%;
+  }
+  .gifts__item--escogido .gift-icon {
+    width: min(72px, 60%);
+  }
+}
+
+/* Tarjeta abierta */
+.gift-card--wide {
+  max-width: 560px;
+}
+.gift-card__art {
+  display: grid;
+  place-items: center;
+  padding: 44px 0 10px;
+}
+.gift-card__art .gift-icon {
+  width: 104px;
+  stroke-width: 1.2;
+  animation: fade-up 0.8s var(--ease-out) both 0.25s;
+}
+.gift-card--sealed .gift-card__art {
+  padding: 48px 0 34px;
+  background: linear-gradient(160deg, var(--forest), var(--forest-deep));
+  border-radius: 18px 18px 0 0;
+}
+.gift-card--sealed .gift-card__art .gift-icon {
+  stroke: var(--gold-soft);
+}
+.gift-card--sealed .gift-card__phrase {
+  color: var(--forest);
+}
+
+/* Foto real del regalo: completa, en su proporción */
+.gift-card__photo {
+  padding: 46px 22px 4px;
+  display: grid;
+  place-items: center;
+}
+.gift-card__print {
+  display: block;
+  width: 100%;
+  max-height: 62dvh;
+  padding: 10px 10px 34px;
+  background: #fff;
+  box-shadow: 0 18px 34px -18px rgba(42, 30, 28, 0.55);
+  transform: rotate(-1.2deg);
+}
+.gift-card__print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Marco reservado (fotos que todavía no llegan) */
+.gift-card__frame-wrap {
+  padding: 50px 26px 6px;
+  display: grid;
+  place-items: center;
+}
+.gift-card__frame {
+  position: relative;
+  width: min(250px, 78%);
+  padding: 12px 12px 44px;
+  background: #fff;
+  box-shadow: 0 18px 34px -18px rgba(42, 30, 28, 0.5);
+  transform: rotate(1.6deg);
+}
+.gift-card__frame-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(232, 213, 212, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.gift-card__frame-inner {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background:
+    repeating-linear-gradient(135deg, rgba(197, 164, 109, 0.12) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, var(--cream), var(--rose));
+}
+.gift-card__frame-inner .gift-icon {
+  width: 70px;
+  opacity: 0.7;
+}
+.gift-card__frame-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  text-align: center;
+  font-size: 22px;
+  color: var(--burgundy);
+}
+.gift-card__frame-heart {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  color: var(--burgundy);
+}
+
+/* Textos de la tarjeta */
+.gift-card__phrase {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.3;
+  color: var(--burgundy);
+  animation-delay: 0.55s;
+  text-wrap: balance;
+}
+.gift-card__desc {
+  margin-top: 14px;
+  text-align: left;
+  animation-delay: 0.65s;
+}
+.gift-card__desc p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.gift-card__desc p + p {
+  margin-top: 12px;
+}
+.gift-card__actions {
+  position: sticky;
+  bottom: -24px;
+  margin: 22px -24px -24px;
+  padding: 12px 24px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--ivory) 70%, transparent);
+  animation-delay: 0.75s;
+}
+
+/* Aperturas propias de cada tarjeta */
+.gift-card.open--rise {
+  transform-origin: center bottom;
+  animation: open-rise 0.75s var(--ease-out) both;
+}
+.gift-card.open--tear {
+  animation: open-tear 0.85s var(--ease-out) both;
+}
+.gift-card.open--book {
+  transform-origin: left center;
+  animation: open-book 0.95s var(--ease-out) both;
+}
+.gift-card.open--screen {
+  animation: open-screen 0.8s var(--ease-out) both;
+}
+.gift-card.open--develop {
+  animation: open-develop 1.3s var(--ease-out) both;
+}
+.gift-card.open--curtain {
+  animation: open-curtain 0.9s var(--ease-out) both;
+}
+.gift-card.open--ribbon {
+  animation: open-ribbon 0.9s var(--ease-out) both;
+}
+@keyframes open-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes open-tear {
+  from {
+    clip-path: inset(0 0 100% 0 round 18px);
+    transform: translateY(-14px) rotate(-1deg);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+    transform: none;
+  }
+}
+@keyframes open-book {
+  from {
+    opacity: 0;
+    transform: rotateY(-105deg);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes open-screen {
+  from {
+    opacity: 0;
+    transform: scaleY(0.02) scaleX(0.6);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(0.02) scaleX(1);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes open-develop {
+  from {
+    opacity: 0;
+    filter: sepia(1) brightness(1.8) blur(6px);
+    transform: scale(0.97);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes open-curtain {
+  from {
+    clip-path: inset(0 50% 0 50% round 18px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+@keyframes open-ribbon {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-5deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) rotate(0.8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-card,
+  .gift-card[class*='open--'] {
+    animation: gift-fade 0.2s both !important;
+  }
+}
+
+/* Libro de razones */
+.reasons {
+  margin: 20px 0 4px;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  counter-reset: none;
+}
+.reasons__item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px 14px 10px;
+  border-radius: 12px;
+  background: rgba(248, 245, 238, 0.9);
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  animation: fade-up 0.7s var(--ease-out) both;
+}
+.reasons__item:first-child {
+  background: linear-gradient(140deg, rgba(232, 213, 212, 0.7), rgba(248, 245, 238, 0.9));
+}
+.reasons__rank {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 0.9;
+  font-weight: 500;
+  text-align: center;
+  color: var(--gold-deep);
+}
+.reasons__tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--emerald-deep);
+  background: rgba(152, 255, 224, 0.35);
+}
+.reasons__text {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Cuponera */
+.coupons {
+  margin-top: 22px;
+  text-align: left;
+  animation: fade-up 0.7s var(--ease-out) both 0.7s;
+}
+.coupons__group + .coupons__group {
+  margin-top: 26px;
+}
+.coupons__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  margin-bottom: 12px;
+}
+.coupons__gem {
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  border-radius: 3px;
+  grid-row: 1 / 3;
+}
+.coupons__gem--common {
+  background: #fff;
+  border: 1.5px solid var(--gold);
+}
+.coupons__gem--rare {
+  background: linear-gradient(135deg, var(--aqua), var(--emerald));
+}
+.coupons__gem--epic {
+  background: linear-gradient(135deg, var(--rose), var(--burgundy));
+}
+.coupons__gem--legendary {
+  background: linear-gradient(135deg, #f3dfa9, var(--gold), var(--gold-deep));
+  box-shadow: 0 0 10px rgba(197, 164, 109, 0.8);
+}
+.coupons__rarity {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.coupons__tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.coupons__list {
+  display: grid;
+  gap: 12px;
+}
+
+.coupon {
+  --c-bg: #fffdf8;
+  --c-ink: var(--ink);
+  --c-soft: var(--ink-soft);
+  --c-accent: var(--gold-deep);
+  --c-stub: var(--cream);
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  border-radius: 12px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  box-shadow: 0 10px 22px -16px rgba(42, 30, 28, 0.55);
+  overflow: hidden;
+}
+.coupon__stub {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  background: var(--c-stub);
+  border-right: 2px dashed rgba(197, 164, 109, 0.55);
+}
+/* muescas del troquel */
+.coupon__stub::before,
+.coupon__stub::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+.coupon__stub::before {
+  top: -8px;
+}
+.coupon__stub::after {
+  bottom: -8px;
+}
+.coupon__no {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--c-soft);
+}
+.coupon__num {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-accent);
+}
+.coupon__main {
+  padding: 14px 14px 12px 16px;
+}
+.coupon__title {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--c-accent);
+}
+.coupon__text {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--c-ink);
+}
+.coupon__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.coupon__meta dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+.coupon__meta dd {
+  color: var(--c-ink);
+}
+.coupon__code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px dashed currentColor;
+  color: var(--c-accent);
+  text-align: left;
+  background: repeating-linear-gradient(135deg, rgba(197, 164, 109, 0.12) 0 6px, transparent 6px 12px);
+  transition: background 0.4s, border-color 0.4s;
+}
+.coupon__code-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+.coupon__code-hint {
+  font-size: 12.5px;
+  font-style: italic;
+  opacity: 0.85;
+}
+.coupon__code.is-revealed {
+  border-style: solid;
+  background: rgba(255, 255, 255, 0.35);
+}
+.coupon__code-word {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  animation: code-in 0.6s var(--ease-out) both;
+}
+@keyframes code-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.6em;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Rarezas */
+.coupon--rare {
+  --c-bg: linear-gradient(140deg, #f1fffa, #e2f7ef);
+  --c-stub: rgba(152, 255, 224, 0.45);
+  --c-accent: var(--emerald-deep);
+  background: var(--c-bg);
+  border: 1px solid rgba(0, 157, 113, 0.3);
+}
+.coupon--epic {
+  --c-bg: linear-gradient(140deg, var(--burgundy), var(--burgundy-ink));
+  --c-ink: var(--ivory);
+  --c-soft: rgba(248, 245, 238, 0.7);
+  --c-accent: var(--gold-soft);
+  --c-stub: rgba(0, 0, 0, 0.18);
+  background: var(--c-bg);
+}
+.coupon--legendary {
+  --c-bg: radial-gradient(120% 140% at 0% 0%, #fff6dc, #ecd49b 55%, #c5a46d);
+  --c-ink: #3b2a12;
+  --c-soft: rgba(59, 42, 18, 0.7);
+  --c-accent: var(--burgundy);
+  --c-stub: rgba(255, 255, 255, 0.35);
+  background: var(--c-bg);
+  box-shadow:
+    0 0 0 1px rgba(165, 131, 76, 0.6),
+    0 14px 30px -14px rgba(165, 131, 76, 0.9);
+}
+.coupon--legendary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: foil 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes foil {
+  0%,
+  100% {
+    background-position: 120% 0;
+  }
+  50% {
+    background-position: -20% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coupon--legendary::after {
+    animation: none;
+  }
+}
+
+/* Progreso y frase escondida */
+.coupons__phrase {
+  margin-top: 26px;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(0, 56, 23, 0.04);
+  border: 1px solid rgba(197, 164, 109, 0.35);
+}
+.coupons__progress {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--forest);
+}
+.coupons__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.coupons__dots li {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  transition: background 0.4s, transform 0.4s;
+}
+.coupons__dots li.is-found {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  transform: scale(1.1);
+}
+.coupons__reveal {
+  margin-top: 16px;
+}
+.coupons__secret {
+  margin-top: 16px;
+  padding: 22px 18px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, var(--forest), var(--forest-deep));
+  color: var(--ivory);
+  animation: open-develop 1.4s var(--ease-out) both;
+}
+.coupons__secret-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.coupons__secret-text {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+@keyframes gift-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ================================================================
+   CANCIONES v4 — jerarquía de la hoja, cambio entre canciones
+   ================================================================ */
+.song-detail__swap {
+  animation: song-swap 0.55s var(--ease-out) both;
+}
+@keyframes song-swap {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.song-detail__head {
+  grid-template-columns: 112px 1fr;
+}
+.song-detail__cover {
+  position: relative;
+}
+.song-detail__cover::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--emerald) 0 14%, #1d1a1a 15% 16%, transparent 17%),
+    repeating-radial-gradient(circle, #1f1c1c 0 2px, #2b2727 2px 3px);
+  transform: translateX(18%);
+  animation: vinyl-spin 9s linear infinite;
+}
+.song-detail--special .song-detail__cover::before {
+  background:
+    radial-gradient(circle, var(--gold) 0 14%, #1d1a1a 15% 16%, transparent 17%),
+    repeating-radial-gradient(circle, #1f1c1c 0 2px, #2b2727 2px 3px);
+}
+.song-detail__cover .song__cover {
+  position: relative;
+}
+.song-detail__of {
+  opacity: 0.6;
+  font-weight: 500;
+}
+.song-detail__player {
+  margin-top: 18px;
+}
+.song-detail__link {
+  margin-top: 6px;
+}
+.song-detail__heart {
+  margin-top: 18px;
+}
+@media (min-width: 760px) {
+  .song-detail__head {
+    grid-template-columns: 140px 1fr;
+  }
+  .song-detail__title {
+    font-size: 34px;
+  }
+}
+.song-detail__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(197, 164, 109, 0.4);
+}
+.song-detail__pager button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--burgundy);
+  text-align: left;
+  transition: background 0.3s;
+}
+.song-detail__pager button:last-child {
+  justify-content: flex-end;
+  text-align: right;
+}
+.song-detail__pager button:hover {
+  background: rgba(197, 164, 109, 0.12);
+}
+.song-detail__pager small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--emerald-deep);
+}
+.song-detail__pager svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.song-detail--special .song-detail__pager button,
+.song-detail--special .song-detail__pager small {
+  color: var(--gold-soft);
+}
+.special__num {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-detail__swap,
+  .song-detail__cover::before {
+    animation: none;
+  }
+}
+
+/* Botón de cerrar fijo en tarjetas largas */
+.gift-card > .close-btn,
+.song-detail > .close-btn {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  margin: 12px 12px -56px auto;
+}
+
+/* En la portada, la acción principal es "Comenzar": sin flecha flotante */
+.chapter-nav.is-cover {
+  display: none;
+}
+.coupon__meta dd {
+  margin: 0;
+}
+.coupon {
+  grid-template-columns: 46px 1fr;
+}
+.gift-card__actions .btn {
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.gift-card > .close-btn,
+.song-detail > .close-btn {
+  background: rgba(248, 245, 238, 0.94);
+  box-shadow: 0 4px 12px -4px rgba(42, 30, 28, 0.35);
+}
+.song-detail--special > .close-btn {
+  background: rgba(74, 31, 48, 0.9);
+}
+.gift-card__frame {
+  width: min(210px, 66%);
+}
+.coupons__secret-text {
+  font-size: 19px;
+}
+.song-detail--special .song-detail__link {
+  color: var(--gold-soft);
+}
